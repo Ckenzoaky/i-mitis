@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "695824219000",
+    "project_id": "mitiss",
+    "storage_bucket": "mitiss.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:695824219000:android:3c4bd3f408d829a467268d",
+        "android_client_info": {
+          "package_name": "com.example.mitis"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDhmzXtxk9XdXxfV4HnNVaIe_kBlkYocLM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
