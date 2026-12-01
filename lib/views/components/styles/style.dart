@@ -7,8 +7,7 @@ class AppStyle {
   static const String profile = "assets/images/chris.jpg";
   static const String image1 = "assets/icons/notification-12-svgrepo-com.svg";
   static const String image2 = "assets/images/doctor_accueil.png";
-  static const String image3 =
-      "assets/images/chariotmedoc-removebg-preview.png";
+  static const String image3 = "assets/images/doctor_accueil.png";
   static const String image4 = "assets/images/doctor_accueil.png";
   static const String image5 = "assets/images/chario-removebg-preview.png";
 

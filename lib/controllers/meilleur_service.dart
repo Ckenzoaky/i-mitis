@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mitis/views/components/bot/go_catalog.dart';
-import 'package:mitis/views/components/bot/my_elevated_button.dart';
 import 'package:mitis/views/components/styles/size_config.dart';
 import 'package:mitis/views/components/styles/style.dart';
 
@@ -40,7 +39,7 @@ class _MeilleurServiceMedicalState extends State<MeilleurServiceMedical> {
         children: [
           SizedBox(
             width: double.infinity,
-            height: 220.h,
+            height: 110.h,
             child: Column(
               children: [
                 PageView.builder(

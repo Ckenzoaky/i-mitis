@@ -11,10 +11,6 @@ class ActualiteSante extends StatefulWidget {
   State<ActualiteSante> createState() => _ActualiteSanteState();
 }
 
-const maincolor = Color.fromRGBO(63, 121, 88, 1.0);
-const bgdcolor = Color(0xffFFFFFF);
-const columuncolor = Color.fromRGBO(255, 255, 255, 1.0);
-
 class _ActualiteSanteState extends State<ActualiteSante> {
   late PageController _pageController;
 
@@ -50,7 +46,7 @@ class _ActualiteSanteState extends State<ActualiteSante> {
           icon: Icon(Icons.arrow_back, color: Colors.black, size: 24.sp),
           onPressed: () => Navigator.pushNamed(context, '/MyScaffoldPagState'),
         ),
-        backgroundColor: bgdcolor,
+        backgroundColor: Color((0xffffffff)),
       ),
       body: SingleChildScrollView(
         child: Container(
@@ -99,7 +95,7 @@ class _ActualiteSanteState extends State<ActualiteSante> {
                   style: Theme.of(context).textTheme.titleMedium!.copyWith(
                     fontWeight: FontWeight.w500,
                     fontSize: 18.sp,
-                    color: Colors.grey.shade600,
+                    color: Colors.red,
                     height: 1.h,
                   ),
                 ),

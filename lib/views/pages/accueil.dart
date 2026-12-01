@@ -113,6 +113,9 @@ class _HomePageState extends State<HomePage> {
             //Espace entre le titre "Medicaments populaires" et les cartes des medicaments populaires
             SizedBox(height: 15.h),
             // DEBUT DU FIL DE L'ACTUALITE A FAIRE AVEC UN API
+            // mise en place de la liste des medicaments les plus utilse
+            // mise en place des medicaments les plus populaires avec un GridView.builder pour afficher les medicaments les plus populaires dans une grille
+            // mise en place de la grille avec un GridView.builder pour afficher les medicaments les plus populaires dans une grille avec deux colonnes et un espacement de 10 entre les colonnes
             //SizedBox(height: SizeConfig.blockSizeVertical! * 0),
             Container(
               padding: EdgeInsets.symmetric(horizontal: 10.w),
@@ -123,7 +126,7 @@ class _HomePageState extends State<HomePage> {
                   crossAxisCount: 2,
                   crossAxisSpacing: 15.w,
                   mainAxisSpacing: 15.h,
-                  childAspectRatio: 0.6.w,
+                  childAspectRatio: 0.5.w,
                 ),
                 // APPELLE DE LA CLASS CATALOGCARD POUR AFFICHER LES ELEMENTS DANS LA GRILLE
                 // POUR MODIFIER LES ELEMENTS DANS LA GRILLE, ON VA CHANGER LES PARAMETRES DANS DEMO_DATA, CATALOG_CARD ET MENU_ITEM

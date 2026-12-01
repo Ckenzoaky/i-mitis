@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:mitis/views/database/dataactualite/menu_item_models.dart';
 import 'package:mitis/views/database/datamedocs/infos_medocs.dart';
 
@@ -16,7 +15,7 @@ class CatalogSante extends StatelessWidget {
     // mise en place de la carte pour afficher les informations des medicaments
     return Card(
       // ici on met la couleur de fond de la carte, l'elevation 0 pour faire disparaitre l'ombre de la carte, la shape on met aussi O pour faire disparaitre les bordures de la carte et side none pour faire disparaitre completement les bordures de la carte
-      color: Color(0xffffffff),
+      color: Color((0xffffffff)),
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(0),
@@ -38,7 +37,7 @@ class CatalogSante extends StatelessWidget {
               onTap:
                   () => Navigator.pushNamed(
                     context,
-                    '/MedocsDetails',
+                    '/MedocsDetailss',
                     arguments: InfosMedocs(
                       name: catalogItem.name,
                       image: catalogItem.image,
@@ -47,6 +46,8 @@ class CatalogSante extends StatelessWidget {
                       description: catalogItem.description,
                       price: catalogItem.price,
                       statut: catalogItem.statut,
+                      source: catalogItem.source,
+                      details: catalogItem.details,
                     ),
                   ),
               //STACK POUR SUPERPOSER LES ELEMENTS DE LA CARTE
@@ -61,7 +62,6 @@ class CatalogSante extends StatelessWidget {
                       height: 100.h,
                       width: 100.w,
                       fit: BoxFit.cover,
-                      // Removed invalid 'backgroundColor' parameter (not supported by Image.asset)
                     ),
                   ),
                   //MISE EN PLACE DE L'ICONE D'AJOUT AU FAVORIS
@@ -107,39 +107,47 @@ class CatalogSante extends StatelessWidget {
           SizedBox(height: 5.h),
           //MISE EN PLACE DE CONTENEUR POUR LE NOM DU MEDICAMENT
           //APPELLE DE LA CLASS IMAGE'CATALOGITEM.NAME'
-          Center(
+          SizedBox(
+            width: double.infinity,
             child: Text(
               catalogItem.name,
-              style: GoogleFonts.nunito(
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleLarge!.copyWith(
                 fontSize: 16.sp,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w800,
+                color: Color(0xff333333),
+              ),
+            ),
+          ),
+          SizedBox(height: 10.h),
+          //MISE EN PLACE DE CONTENEUR POUR LA DESCRIPTION DU PRODUITS
+          //APPELLE DE LA CLASS IMAGE'CATALOGITEM.DESCRIPTION'
+          SizedBox(
+            width: double.infinity,
+            child: Text(
+              catalogItem.localisation,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w600,
                 color: Color(0xff333333),
               ),
             ),
           ),
           SizedBox(height: 5.h),
-          //MISE EN PLACE DE CONTENEUR POUR LA DESCRIPTION DU PRODUITS
-          //APPELLE DE LA CLASS IMAGE'CATALOGITEM.DESCRIPTION'
-          Center(
-            child: Text(
-              catalogItem.description,
-              style: GoogleFonts.notoSans(
-                fontSize: 12.sp,
-                color: Color(0xff333333),
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-          Spacer(),
           //MISE EN PLACE DE CONTENEUR DU BOUTTON POUR AFFICHER LE PRIX
           //APPELLE DE LA CLASS IMAGE'CATALOGITEM.PRICE'
           //MISE EN PLACE DE GESTTION DE BOUTTON
-          Text(
-            catalogItem.price,
-            style: GoogleFonts.notoSans(
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w600,
-              color: const Color.fromRGBO(118, 170, 70, 1.0),
+          SizedBox(
+            width: double.infinity,
+            child: Text(
+              catalogItem.price,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w700,
+                color: const Color.fromRGBO(118, 170, 70, 1.0),
+              ),
             ),
           ),
           SizedBox(height: 10.h),

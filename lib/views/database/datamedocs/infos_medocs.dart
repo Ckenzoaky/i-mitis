@@ -6,6 +6,8 @@ class InfosMedocs {
   final String description;
   final String price;
   final String statut;
+  final String? source;
+  final String? details;
   InfosMedocs({
     required this.name,
     required this.image,
@@ -13,6 +15,8 @@ class InfosMedocs {
     required this.names,
     required this.description,
     required this.price,
-    required this.statut
+    required this.statut,
+    this.source,
+    this.details,
   });
 }

@@ -2,12 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mitis/views/pages/accueil.dart';
 import 'package:mitis/views/pages/consultation.dart';
+import 'package:mitis/views/pages/mapville.dart';
 import 'package:mitis/views/pages/pharmacies.dart';
 import 'package:mitis/views/pages/search.dart';
-
-const maincolor = Color.fromRGBO(63, 121, 88, 1.0);
-const bgdcolor = Color.fromRGBO(249, 249, 249, 1.0);
-const columuncolor = Color.fromRGBO(255, 255, 255, 1.0);
 
 class MyScaffoldPagState extends StatefulWidget {
   const MyScaffoldPagState({super.key});
@@ -20,6 +17,7 @@ class __MyScaffoldPagStateState extends State<MyScaffoldPagState> {
   final List<Widget> _pages = [
     const HomePage(),
     const Search(),
+    const MapVille(),
     const SearchParmacies(),
     const Consultation(),
   ];
@@ -70,6 +68,19 @@ class __MyScaffoldPagStateState extends State<MyScaffoldPagState> {
                 size: 32.sp,
               ),
               label: 'Medical',
+            ),
+            NavigationDestination(
+              icon: Icon(
+                Icons.map_outlined,
+                color: Colors.black54,
+                size: 26.sp,
+              ),
+              selectedIcon: Icon(
+                Icons.map,
+                color: const Color.fromRGBO(118, 170, 70, 1.0),
+                size: 32.sp,
+              ),
+              label: 'Carte',
             ),
             NavigationDestination(
               icon: Icon(

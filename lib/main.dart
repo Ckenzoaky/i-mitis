@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mitis/controllers/discuter_appel.dart';
 import 'package:mitis/controllers/scaffold.dart';
+import 'package:mitis/views/database/dataactualite/medocs_details.dart';
 import 'package:mitis/views/pages/start/loading_page.dart';
 import 'package:mitis/views/pages/start/page_start.dart';
 import 'package:mitis/views/database/dataactualite/actualite_sante.dart';
@@ -60,6 +61,12 @@ class MyApp extends StatelessWidget {
             },
             '/MedocsDetails': (context) {
               return MedocsDetails(
+                infosmedoc:
+                    ModalRoute.of(context)!.settings.arguments as InfosMedocs,
+              );
+            },
+            '/MedocsDetailss': (context) {
+              return MedocsDetailss(
                 infosmedoc:
                     ModalRoute.of(context)!.settings.arguments as InfosMedocs,
               );
