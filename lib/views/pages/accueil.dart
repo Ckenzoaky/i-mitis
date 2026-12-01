@@ -57,7 +57,6 @@ class _HomePageState extends State<HomePage> {
             //Mise en place de la classe service
             //Affichage de service et les svg en ligne
             // DESACTIVATION DE LA CLASSE SERVICES POUR LE MOMENT CAR ON N'A PAS ENCORE LES SVG POUR LES SERVICES
-            //Column(children: const [Services()]),
             SizedBox(height: 10.h),
             //Le meilleur services medical
             //Mise en place de la classe AfficheCatalogue pour afficher les medicaments populaires

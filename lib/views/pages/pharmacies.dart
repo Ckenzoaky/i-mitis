@@ -27,7 +27,6 @@ class _SearchParmaciesState extends State<SearchParmacies> {
     return Scaffold(
       /*appBar: PreferredSize(
         preferredSize: Size.fromHeight(30.h),
-        child: Container(color: Color(0xff107838)),
       ),*/
       backgroundColor: Color(0xFFF5F6F9),
       body: ListView(
