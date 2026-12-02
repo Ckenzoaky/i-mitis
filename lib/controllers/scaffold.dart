@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mitis/views/pages/accueil.dart';
 import 'package:mitis/views/pages/consultation.dart';
 import 'package:mitis/views/pages/mapville.dart';
+import 'package:mitis/views/pages/mon_activite.dart';
 import 'package:mitis/views/pages/pharmacies.dart';
 import 'package:mitis/views/pages/search.dart';
 
@@ -16,7 +17,7 @@ class MyScaffoldPagState extends StatefulWidget {
 class __MyScaffoldPagStateState extends State<MyScaffoldPagState> {
   final List<Widget> _pages = [
     const HomePage(),
-    const Search(),
+    const MonActivite(),
     const MapVille(),
     const SearchParmacies(),
     const Consultation(),

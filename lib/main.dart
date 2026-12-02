@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mitis/controllers/discuter_appel.dart';
 import 'package:mitis/controllers/scaffold.dart';
 import 'package:mitis/views/database/dataactualite/medocs_details.dart';
+import 'package:mitis/views/pages/mon_activite.dart';
 import 'package:mitis/views/pages/start/loading_page.dart';
 import 'package:mitis/views/pages/start/page_start.dart';
 import 'package:mitis/views/database/dataactualite/actualite_sante.dart';
@@ -46,6 +47,7 @@ class MyApp extends StatelessWidget {
             '/Utilisateur': (context) => Utilisateur(),
             '/MyDiscussionPage': (context) => MyDiscussionPage(),
             '/PageStart': (context) => PageStart(),
+            '/MonActivite': (context) => MonActivite(),
             '/SearchRegion': (context) => SearchRegion(),
             '/Pharmacy': (context) => Pharmacy(),
             '/my_consultation_profil': (context) {
