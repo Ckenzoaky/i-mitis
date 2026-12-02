@@ -47,27 +47,28 @@ class __MyScaffoldPagStateState extends State<MyScaffoldPagState> {
           animationDuration: Duration(seconds: 2),
           onDestinationSelected: (index) => setState(() => this.index = index),
           destinations: [
+            // mise en place de la barre de navigation en bas
             NavigationDestination(
-              icon: Icon(Icons.home, color: Colors.black54, size: 28.sp),
+              icon: Icon(Icons.home, color: Colors.black54, size: 26.sp),
               selectedIcon: Icon(
                 Icons.home_outlined,
                 color: const Color.fromRGBO(118, 170, 70, 1.0),
-                size: 30.sp,
+                size: 28.sp,
               ),
               label: 'Home',
             ),
             NavigationDestination(
               icon: Icon(
-                Icons.medical_information_outlined,
+                Icons.local_pharmacy_outlined,
                 color: Colors.black54,
                 size: 26.sp,
               ),
               selectedIcon: Icon(
-                Icons.medical_information,
+                Icons.local_pharmacy,
                 color: const Color.fromRGBO(118, 170, 70, 1.0),
-                size: 32.sp,
+                size: 28.sp,
               ),
-              label: 'Medical',
+              label: 'Proche',
             ),
             NavigationDestination(
               icon: Icon(
@@ -78,7 +79,7 @@ class __MyScaffoldPagStateState extends State<MyScaffoldPagState> {
               selectedIcon: Icon(
                 Icons.map,
                 color: const Color.fromRGBO(118, 170, 70, 1.0),
-                size: 32.sp,
+                size: 28.sp,
               ),
               label: 'Carte',
             ),
@@ -91,9 +92,9 @@ class __MyScaffoldPagStateState extends State<MyScaffoldPagState> {
               selectedIcon: Icon(
                 Icons.local_pharmacy,
                 color: const Color.fromRGBO(118, 170, 70, 1.0),
-                size: 32.sp,
+                size: 28.sp,
               ),
-              label: 'Pharmacie',
+              label: 'en cours',
             ),
             NavigationDestination(
               icon: Icon(
@@ -104,9 +105,9 @@ class __MyScaffoldPagStateState extends State<MyScaffoldPagState> {
               selectedIcon: Icon(
                 Icons.medical_information,
                 color: const Color.fromRGBO(118, 170, 70, 1.0),
-                size: 32.sp,
+                size: 28.sp,
               ),
-              label: 'Medecin',
+              label: 'Aide',
             ),
           ],
         ),

@@ -8,11 +8,12 @@ import 'package:mitis/views/components/styles/style.dart';
 
 class SearchMedical extends StatelessWidget {
   const SearchMedical({super.key});
-
+// mise en place de la barre de recherche pour la page d'accueil
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return Padding(
+      //debut de la barre de recherche
       padding: EdgeInsets.only(left: 10.w, right: 10.w),
       child: Row(
         children: [

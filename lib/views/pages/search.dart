@@ -9,7 +9,6 @@ import 'package:mitis/views/database/datamedocs/demo_data.dart';
 import 'package:mitis/views/database/datasearch/search_services.dart';
 
 const maincolor = Color.fromRGBO(63, 121, 88, 1.0);
-const bgdcolor = Color(0xffFFFFFF);
 const columuncolor = Color.fromRGBO(255, 255, 255, 1.0);
 
 class Search extends StatefulWidget {
@@ -18,20 +17,16 @@ class Search extends StatefulWidget {
   @override
   State<Search> createState() => _SearchState();
 }
-
 class _SearchState extends State<Search> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      //couleur du background
       backgroundColor: Color(0xFFF5F6F9),
-      /*appBar: PreferredSize(
-        preferredSize: Size.fromHeight(30.h),
-        child: Container(color: Color(0xff107838)),
-      ),*/
       body: ListView(
         children: [
-          // DEBUT DE LA BARRE DE CHERCHERE MIS EN PLACE DU CONTAINER DANS LE BODY
-          //PADDING DU CONTENEUR DU BOUTON DE REGION
+          // debut de la barre de recherche 
+          //mise en place du padding pour la barre de recherche
           Padding(
             padding: EdgeInsets.fromLTRB(25, 0, 25, 0),
             child: Column(

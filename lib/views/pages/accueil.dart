@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:mitis/controllers/affiche_catalog_medicament.dart';
 import 'package:mitis/controllers/localisation_page.dart';
-import 'package:mitis/controllers/search_medical.dart';
+import 'package:mitis/controllers/user_mitis.dart';
 import 'package:mitis/views/components/styles/size_config.dart';
 import 'package:mitis/views/database/dataactualite/catalog_card.dart';
 import 'package:mitis/views/database/dataactualite/demo_data.dart';
@@ -22,13 +22,12 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     // mise place du corps de la page d'accueil avec un ListView
-    // mise en place du Scaffold pour la page d'accueil
     return Scaffold(
       // Couleur de fond de la page d'accueil
       backgroundColor: Color((0xffffffff)),
       // mise en place de l'appbar pour faire un espace entre le haut de l'écran et le début du corps de la page d'accueil
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(0),
+        preferredSize: Size.fromHeight(0.h),
         child: AppBar(backgroundColor: Color(0xffffffff)),
       ),
       // mise en place du corps de la page d'accueil avec un ListView pour faire défiler les éléments
@@ -36,16 +35,16 @@ class _HomePageState extends State<HomePage> {
         padding: EdgeInsets.only(left: 10.w, right: 10.w),
         child: ListView(
           children: [
-            // Mise en place de la colonne ou on va mettre la barre de recherche et les information sur l'emplacement de l'utilisateur ou des pharmacies les plus proches
+            // Mise en place de la colonne ou on va mettre le logo, la localisation et de l'utilisateur
             Column(
               children: [
                 // espace entre le haut de l'écran et le début du corps de la page d'accueil
-                SizedBox(height: 30.h),
-                //Barre de recherche pour l'accueil pour les infomations medicales.
-                Column(children: [SearchMedical()]),
+                SizedBox(height: 10.h),
+                //logo slogan et utilisateur 
+                Column(children: [UserMitis()]),
                 // Espacement
                 SizedBox(height: 15.h),
-                // Information sur l'emplacement de l'utilisateur ou des pharmacies les plus proches
+                // Information sur l'emplacement de l'utilisateur
                 UserInfo(),
               ],
             ),

@@ -3,8 +3,9 @@ import 'package:google_fonts/google_fonts.dart';
 
 class AppStyle {
   //App Images
-  static const String mitislogo = "assets/images/mitis_logo_transparent.png";
-  static const String profile = "assets/images/chris.jpg";
+  static const String mitislogo =
+      "assets/images/mitis-fav-icone-simple-v.f.png";
+  static const String profile = "assets/images/Kenzo.png";
   static const String image1 = "assets/icons/notification-12-svgrepo-com.svg";
   static const String image2 = "assets/images/doctor_accueil.png";
   static const String image3 = "assets/images/doctor_accueil.png";
