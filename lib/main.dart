@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mitis/controllers/discuter_appel.dart';
 import 'package:mitis/controllers/scaffold.dart';
+import 'package:mitis/views/database/activitespharma/liste_pharmacies.dart';
 import 'package:mitis/views/database/dataactualite/medocs_details.dart';
+import 'package:mitis/views/pages/mapville.dart';
 import 'package:mitis/views/pages/mon_activite.dart';
 import 'package:mitis/views/pages/start/loading_page.dart';
 import 'package:mitis/views/pages/start/page_start.dart';
@@ -48,6 +50,8 @@ class MyApp extends StatelessWidget {
             '/MyDiscussionPage': (context) => MyDiscussionPage(),
             '/PageStart': (context) => PageStart(),
             '/MonActivite': (context) => MonActivite(),
+            '/CartePharmacies': (context) => CartePharmacies(),
+            '/ListePharmacies': (context) => ListePharmacies(),
             '/SearchRegion': (context) => SearchRegion(),
             '/Pharmacy': (context) => Pharmacy(),
             '/my_consultation_profil': (context) {
