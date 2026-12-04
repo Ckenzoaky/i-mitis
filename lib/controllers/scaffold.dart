@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mitis/views/database/activitespharma/liste_pharmacies.dart';
-import 'package:mitis/views/database/activitespharma/test_list_filtre.dart';
 import 'package:mitis/views/pages/accueil.dart';
 import 'package:mitis/views/pages/consultation.dart';
+import 'package:mitis/views/pages/list_pharmacie_api.dart';
 import 'package:mitis/views/pages/mapville.dart';
 import 'package:mitis/views/pages/mon_activite.dart';
-import 'package:mitis/views/pages/pharmacies.dart';
+import 'package:mitis/views/pages/search.dart';
 
 class MyScaffoldPagState extends StatefulWidget {
   const MyScaffoldPagState({super.key});
@@ -19,8 +18,8 @@ class __MyScaffoldPagStateState extends State<MyScaffoldPagState> {
   final List<Widget> _pages = [
     const HomePage(),
     const ListeTestPharmacie(),
-    const ListeTestPharmacie(),
-    const SearchParmacies(),
+    const CartePharmacies(),
+    const MonActivite(),
     const Consultation(),
   ];
 

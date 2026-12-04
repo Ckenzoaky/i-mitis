@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:mitis/views/database/activitespharma/pharmacie_service.dart';
@@ -73,6 +74,7 @@ class _CartePharmaciesState extends State<CartePharmacies> {
   void _afficherDetails(Map<String, dynamic> pharmacie) {
     showModalBottomSheet(
       context: context,
+      // background de la fenetre qui s'affiche sur la map
       backgroundColor: const Color(0xFF1C2421),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
@@ -86,9 +88,9 @@ class _CartePharmaciesState extends State<CartePharmacies> {
             children: [
               Text(
                 pharmacie['nom'] ?? 'Pharmacie',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 21,
+                style: TextStyle(
+                  color: Color.fromRGBO(118, 170, 70, 1.0),
+                  fontSize: 22.sp,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -114,7 +116,7 @@ class _CartePharmaciesState extends State<CartePharmacies> {
       padding: const EdgeInsets.symmetric(vertical: 7),
       child: Row(
         children: [
-          Icon(icon, color: Colors.greenAccent),
+          Icon(icon, color: const Color.fromRGBO(118, 170, 70, 1.0)),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
@@ -127,19 +129,32 @@ class _CartePharmaciesState extends State<CartePharmacies> {
     );
   }
 
+  // mise en place du titre et de l'icone pour rafraichir la map
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF101413),
-
+      // couleur background corps
+      backgroundColor: Color(0xffffffff),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF101413),
-        foregroundColor: Colors.white,
-        title: const Text('Pharmacies du Gabon'),
+        // couleur background appbar
+        backgroundColor: const Color(0xffffffff),
+        // couleur de l'icone de rafraichisssement
+        foregroundColor: Color.fromRGBO(118, 170, 70, 1.0),
+        title: Center(
+          child: const Text(
+            'Pharmacies du Gabon',
+            style: TextStyle(
+              color: Color.fromRGBO(118, 170, 70, 1.0),
+              fontSize: 24,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
         actions: [
           IconButton(
             onPressed: _actualiser,
             icon: const Icon(Icons.refresh),
+            iconSize: 30,
             tooltip: 'Actualiser',
           ),
         ],
@@ -207,7 +222,7 @@ class _CartePharmaciesState extends State<CartePharmacies> {
                         },
                         child: const Icon(
                           Icons.local_pharmacy,
-                          color: Colors.red,
+                          color: Color.fromRGBO(118, 170, 70, 1.0),
                           size: 38,
                         ),
                       ),

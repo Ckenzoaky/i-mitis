@@ -102,7 +102,7 @@ class _AfficheCatalogueState extends State<AfficheCatalogue> {
                                 children: [
                                   TextSpan(
                                     text:
-                                        "Recherche des\nmedicaments \nrapide ",
+                                        "Actualitées des\nmedicaments \net la santé ",
                                     style: Theme.of(
                                       context,
                                     ).textTheme.titleLarge!.copyWith(
@@ -137,10 +137,7 @@ class _AfficheCatalogueState extends State<AfficheCatalogue> {
                             ),
                             SizedBox(height: 10.h),
                             SizedBox(
-                              child: GoCatalog(
-                                text: "Voir les catalogues",
-                                onTap: () {},
-                              ),
+                              child: GoCatalog(text: "Voir plus", onTap: () {}),
                             ),
                             SizedBox(height: 10.h),
                           ],

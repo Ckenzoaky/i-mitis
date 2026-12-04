@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:mitis/views/components/styles/size_config.dart';
 import 'package:mitis/views/components/styles/style.dart';
-import 'package:mitis/views/pages/pharmacies.dart';
+import 'package:mitis/views/pages/search.dart';
 
 class SerachPharmacies extends StatelessWidget {
   const SerachPharmacies({super.key});
@@ -29,10 +29,9 @@ class SerachPharmacies extends StatelessWidget {
             // bouton de recherche
             suffixIcon: CupertinoButton(
               onPressed: () {
-                showSearch(
-                  context: context, 
-                  delegate: CustomSearchParmacies(),
-                  );
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => Search()),
+                );
               },
               child: SvgPicture.asset(
                 "assets/icons/search-droit-svgrepo-com.svg",
