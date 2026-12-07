@@ -16,7 +16,7 @@ class InfosMedocs {
     required this.description,
     required this.price,
     required this.statut,
-    this.source,
-    this.details,
+    required this.source,
+    required this.details,
   });
 }

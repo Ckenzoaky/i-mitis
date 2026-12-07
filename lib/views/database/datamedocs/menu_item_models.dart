@@ -6,6 +6,8 @@ class MenuItemModelss {
   final String description;
   final String price;
   final String statut;
+  final String source;
+  final String details;
   MenuItemModelss({
     required this.name,
     required this.image,
@@ -14,5 +16,7 @@ class MenuItemModelss {
     required this.description,
     required this.price,
     required this.statut,
+    required this.source,
+    required this.details,
   });
 }

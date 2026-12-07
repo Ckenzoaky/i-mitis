@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mitis/views/pages/accueil.dart';
+import 'package:mitis/views/pages/consultation.dart';
 import 'package:mitis/views/pages/list_pharmacie_api.dart';
 import 'package:mitis/views/pages/mapville.dart';
 import 'package:mitis/views/pages/medicament_assurance.dart';
 import 'package:mitis/views/pages/mon_activite.dart';
-
+import 'package:mitis/views/pages/aide_medecin.dart';
 
 class MyScaffoldPagState extends StatefulWidget {
   const MyScaffoldPagState({super.key});
@@ -19,8 +20,8 @@ class __MyScaffoldPagStateState extends State<MyScaffoldPagState> {
     const HomePage(),
     const ListeTestPharmacie(),
     const CartePharmacies(),
-    const MonActivite(),
     const MedicamentAssurance(),
+    const AideMedecin(),
   ];
 
   int index = 0;
@@ -86,25 +87,25 @@ class __MyScaffoldPagStateState extends State<MyScaffoldPagState> {
             ),
             NavigationDestination(
               icon: Icon(
-                Icons.local_pharmacy_outlined,
-                color: Colors.black54,
-                size: 26.sp,
-              ),
-              selectedIcon: Icon(
-                Icons.local_pharmacy,
-                color: const Color.fromRGBO(118, 170, 70, 1.0),
-                size: 28.sp,
-              ),
-              label: 'en cours',
-            ),
-            NavigationDestination(
-              icon: Icon(
                 Icons.medical_services_outlined,
                 color: Colors.black54,
                 size: 26.sp,
               ),
               selectedIcon: Icon(
-                Icons.medical_information,
+                Icons.medical_services_rounded,
+                color: const Color.fromRGBO(118, 170, 70, 1.0),
+                size: 28.sp,
+              ),
+              label: 'Medoc',
+            ),
+            NavigationDestination(
+              icon: Icon(
+                Icons.health_and_safety_outlined,
+                color: Colors.black54,
+                size: 26.sp,
+              ),
+              selectedIcon: Icon(
+                Icons.health_and_safety,
                 color: const Color.fromRGBO(118, 170, 70, 1.0),
                 size: 28.sp,
               ),

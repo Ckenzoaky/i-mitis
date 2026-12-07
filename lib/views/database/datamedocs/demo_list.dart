@@ -13,7 +13,7 @@ class DemoListMedoc extends StatelessWidget {
       description:
           "Pris en charge par : la CNAMGS et AXA \nForma : Comprimer et Effervesant",
       price: "1500 FCFA sans CNAMGS \n700 FCFA avec CNAMGS",
-      statut: "En repture de stock"
+      statut: "En repture de stock", source: '', details: ''
     ),
     InfosMedocs(
       name: 'Pharmacie BOUNDAMA',
@@ -24,7 +24,7 @@ class DemoListMedoc extends StatelessWidget {
       description:
           "Pris en charge par : la CNAMGS et AXA \nForma : Comprimer et Effervesant",
       price: "1500 FCFA sans CNAMGS \n700 FCFA avec CNAMGS",
-      statut: "En repture de stock"
+      statut: "En repture de stock", source: '', details: ''
     ),
   ];
   DemoListMedoc({super.key});

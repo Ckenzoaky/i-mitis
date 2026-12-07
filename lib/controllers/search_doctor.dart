@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:mitis/views/components/styles/size_config.dart';
 import 'package:mitis/views/components/styles/style.dart';
+import 'package:mitis/views/database/datamedicament/catalog_card.dart';
 
 class SearchDoctor extends StatelessWidget {
   const SearchDoctor({super.key});
@@ -23,12 +24,12 @@ class SearchDoctor extends StatelessWidget {
             contentPadding: EdgeInsets.only(left: 20),
             //texte a l'interieur de la barre de recherche
             hintText: 'Nom du docteur ou la specialite',
-            fillColor: AppStyle.inputFillColor2,
+            fillColor: CatalogCard.colorcarte,
             filled: true,
             // bouton de recherche
             suffixIcon: CupertinoButton(
               onPressed: () {},
-              child: SvgPicture.asset("assets/icons/search-droit-svgrepo-com.svg"),
+              child: Icon(Icons.search)
             ),
             // bouton pour le filtrage
             border: OutlineInputBorder(

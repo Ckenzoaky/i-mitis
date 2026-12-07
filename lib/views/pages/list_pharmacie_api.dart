@@ -19,7 +19,11 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
 
   Position? maPosition;
 
+  // mise en place des couleurs
+  // couleur utiliser comme couleur principale
   static const Color vert = Color.fromRGBO(118, 170, 70, 1.0);
+  //couleur à l'interrieure des cartes
+  static const Color colorcarte = Color.fromARGB(137, 229, 242, 222);
 
   @override
   void initState() {
@@ -30,6 +34,13 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
     pharmacies = service.getPharmacies();
 
     recupererPosition();
+  }
+
+  // Actualiser les pharmacies
+  void _actualiser() {
+    setState(() {
+      pharmacies = service.getPharmacies();
+    });
   }
 
   @override
@@ -153,7 +164,7 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
     estOuverte(pharmacie);
 
     return Card(
-      color: Color.fromARGB(137, 229, 242, 222),
+      color: colorcarte,
       margin: EdgeInsets.symmetric(horizontal: 15.w, vertical: 8.h),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15.r)),
       child: Padding(
@@ -179,7 +190,7 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
             ),
             // espacement entre les elements
             const SizedBox(height: 20),
-          // liste des infomartions des pharmacies affichées
+            // liste des infomartions des pharmacies affichées
             info(Icons.location_on, pharmacie['adresse']),
 
             info(Icons.location_city, pharmacie['ville']),
@@ -198,7 +209,8 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
       ),
     );
   }
-      // affichage des icons data et les elements de la liste
+
+  // affichage des icons data et les elements de la liste
   Widget info(IconData icon, dynamic valeur) {
     if (valeur == null ||
         valeur.toString().isEmpty ||
@@ -234,118 +246,137 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
   Widget build(BuildContext context) {
     return Container(
       color: Colors.white,
-      child: Padding(
-        padding: EdgeInsets.only(top: 20.h),
-        child: Scaffold(
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        appBar: AppBar(
+          toolbarHeight: 130,
           backgroundColor: Colors.white,
-          appBar: AppBar(
-            backgroundColor: Colors.white,
-            centerTitle: true,
-            title: Text(
-              'Acces rapide aux Pharmacies',
-              style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                fontSize: 22.sp,
-                color: const Color.fromRGBO(118, 170, 70, 1.0),
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            // mise en place de tab pour afficher les 3 onglets
-            bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(80),
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 5, top: 10, right: 0),
-                child: TabBar(
-                  controller: tabController,
-                  isScrollable: true,
-                  labelColor: Color.fromRGBO(118, 170, 70, 1.0),
-                  unselectedLabelColor: Colors.black45,
-                  indicatorColor: Color.fromRGBO(118, 170, 70, 1.0),
-                  indicatorWeight: 5,
-                  // mise en place des icone et nom des onglets
-                  // taille des onglets
-                  tabs: const [
-                    Tab(icon: Icon(Icons.list, size: 22), text: 'Toutes'),
-                    Tab(icon: Icon(Icons.near_me, size: 22), text: 'Proches'),
-                    Tab(
-                      icon: Icon(Icons.access_time, size: 22),
-                      text: 'Ouvertes',
-                    ),
-                    Tab(
-                      icon: Icon(Icons.nights_stay_sharp, size: 22),
-                      text: 'De garde',
-                    ),
-                  ],
+          centerTitle: true,
+          title: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Pharmacie rapide',
+                style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                  fontSize: 20.sp,
+                  color: vert,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
+              SizedBox(height: 2.h),
+              Text(
+                'trouve une pharmacie proche',
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                  fontSize: 18.sp,
+                  color: Colors.grey.shade500,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: 15),
+              child: IconButton(
+                onPressed: _actualiser,
+                icon: const Icon(Icons.refresh),
+                iconSize: 28,
+                tooltip: 'Actualiser',
+                color: vert,
+              ),
+            ),
+          ],
+          // mise en place de tab pour afficher les 3 onglets
+          bottom: PreferredSize(
+            preferredSize: Size.fromHeight(40),
+            child: TabBar(
+              controller: tabController,
+              isScrollable: true,
+              labelColor: vert,
+              unselectedLabelColor: Colors.grey.shade400,
+              indicatorColor: vert,
+              indicatorWeight: 5,
+              // mise en place des icone et nom des onglets
+              // taille des onglets
+              tabs: const [
+                Tab(icon: Icon(Icons.list, size: 20), text: 'Toutes'),
+                Tab(icon: Icon(Icons.near_me, size: 20), text: 'Proches'),
+                Tab(icon: Icon(Icons.access_time, size: 20), text: 'Ouvertes'),
+                Tab(
+                  icon: Icon(Icons.nights_stay_sharp, size: 20),
+                  text: 'De garde',
+                ),
+              ],
             ),
           ),
-          // le corps de l'application avec les fonctions
-          // ici ya plusieurs fonction
-          // la liste des pharmacies et l'indicateur de chargement
-          body: FutureBuilder<List<Map<String, dynamic>>>(
-            future: pharmacies,
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Center(
-                  child: CircularProgressIndicator(
-                    color: Color.fromRGBO(118, 170, 70, 1.0),
-                  ),
-                );
-              }
-              // ici c'est pour afficher les erreurs pendant le chargement
-              if (snapshot.hasError) {
-                return Center(child: Text('Erreur : ${snapshot.error}'));
-              }
+        ),
+        // le corps de l'application avec les fonctions
+        // ici ya plusieurs fonction
+        // la liste des pharmacies et l'indicateur de chargement
+        body: FutureBuilder<List<Map<String, dynamic>>>(
+          future: pharmacies,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(
+                child: CircularProgressIndicator(
+                  color: vert,
+                  backgroundColor: colorcarte,
+                ),
+              );
+            }
+            // ici c'est pour afficher les erreurs pendant le chargement
+            if (snapshot.hasError) {
+              return Center(child: Text('Erreur : ${snapshot.error}'));
+            }
 
-              final liste = snapshot.data ?? [];
-              // si on ne trouve pas les pharmacies voici le message que cela affiche
-              if (liste.isEmpty) {
-                return const Center(child: Text('Aucune pharmacie trouvée.'));
-              }
+            final liste = snapshot.data ?? [];
+            // si on ne trouve pas les pharmacies voici le message que cela affiche
+            if (liste.isEmpty) {
+              return const Center(child: Text('Aucune pharmacie trouvée.'));
+            }
 
-              return TabBarView(
-                controller: tabController,
+            return TabBarView(
+              controller: tabController,
 
-                children: List.generate(4, (index) {
-                  final resultat = filtrer(liste, index);
-                  // ici on demande a l'utilisateur sil veut activee sa position
-                  if (index == 1 && maPosition == null) {
-                    return Center(
-                      child: ElevatedButton.icon(
-                        onPressed: recupererPosition,
-                        icon: const Icon(Icons.my_location),
-                        label: const Text('Activer ma localisation'),
-                      ),
-                    );
-                  }
-                  // resultat entre les categories si on ne trouve rien voici le message qui s'affiche
-                  if (resultat.isEmpty) {
-                    return const Center(
-                      child: Text(
-                        'Aucune pharmacie de garde trouvée.',
-                        textAlign: TextAlign.center,
-                      ),
-                    );
-                  }
-                  // reactualiser la page
-                  return RefreshIndicator(
-                    onRefresh: () async {
-                      setState(() {
-                        pharmacies = service.getPharmacies();
-                      });
-                      await pharmacies;
-                    },
-                    child: ListView.builder(
-                      itemCount: resultat.length,
-                      itemBuilder: (context, index) {
-                        return pharmacieCard(resultat[index]);
-                      },
+              children: List.generate(4, (index) {
+                final resultat = filtrer(liste, index);
+                // ici on demande a l'utilisateur sil veut activee sa position
+                if (index == 1 && maPosition == null) {
+                  return Center(
+                    child: ElevatedButton.icon(
+                      onPressed: recupererPosition,
+                      icon: const Icon(Icons.my_location),
+                      label: const Text('Activer ma localisation'),
                     ),
                   );
-                }),
-              );
-            },
-          ),
+                }
+                // resultat entre les categories si on ne trouve rien voici le message qui s'affiche
+                if (resultat.isEmpty) {
+                  return const Center(
+                    child: Text(
+                      'Aucune pharmacie de garde trouvée.',
+                      textAlign: TextAlign.center,
+                    ),
+                  );
+                }
+                // reactualiser la page
+                return RefreshIndicator(
+                  onRefresh: () async {
+                    setState(() {
+                      pharmacies = service.getPharmacies();
+                    });
+                    await pharmacies;
+                  },
+                  child: ListView.builder(
+                    itemCount: resultat.length,
+                    itemBuilder: (context, index) {
+                      return pharmacieCard(resultat[index]);
+                    },
+                  ),
+                );
+              }),
+            );
+          },
         ),
       ),
     );

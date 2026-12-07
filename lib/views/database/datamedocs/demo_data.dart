@@ -12,7 +12,7 @@ final List<MenuItemModelss> demoData3 = [
     description:
         "Prise en charge: la CNAMGS et AXA \nForma : Comprimer et Effervesant",
     price: "1500 FCFA : sans CNAMGS \n700 FCFA : avec CNAMGS",
-    statut: "En repture"
+    statut: "En repture", source: '', details: ''
   ),
   MenuItemModelss(
     name: 'PHARMACIE BANGOMBE',
@@ -22,7 +22,7 @@ final List<MenuItemModelss> demoData3 = [
     description:
         "Pris en charge par la CNAMGS et AXA \nForma : Comprimer et Effervesant",
     price: "1500 FCFA : sans CNAMGS \n700 FCFA : avec CNAMGS",
-    statut: "En stock"
+    statut: "En stock", source: '', details: ''
   ),
   MenuItemModelss(
     name: 'PHARMACIE SAINTE MARIE',
@@ -32,6 +32,6 @@ final List<MenuItemModelss> demoData3 = [
     description:
         "Pris en charge par la CNAMGS et AXA \nForma : Comprimer et Effervesant",
     price: "1 500 FCFA : sans CNAMGS \n700 FCFA : avec CNAMGS",
-    statut: "En repture"
+    statut: "En repture", source: '', details: ''
   ),
 ];

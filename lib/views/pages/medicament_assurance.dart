@@ -76,7 +76,7 @@ class _MedicamentAssuranceState extends State<MedicamentAssurance>
     }).toList();
   }
 
-  // debut du code SHOP
+  // debut du code pour les medicament
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -85,89 +85,94 @@ class _MedicamentAssuranceState extends State<MedicamentAssurance>
       appBar: AppBar(
         backgroundColor: Color(0xffffffff),
         // c'est pour eviter que la fleche de retour ne s'affiche
-        automaticallyImplyLeading: false,
-        toolbarHeight: 100.h,
+        toolbarHeight: 140.h,
         // mise en place du conteneur pour la barre de recherche
         // mise en place conteneur et modification du decor
-        title: Padding(
-          padding: EdgeInsets.only(top: 25.h),
-          child: Column(
-            children: [
-              Text(
-                'Mon Medicament',
-                style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                  fontSize: 22.sp,
-                  color: const Color.fromRGBO(118, 170, 70, 1.0),
-                  fontWeight: FontWeight.w600,
-                ),
+        title: Column(
+          children: [
+            Text(
+              'Mon Medicament',
+              style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                fontSize: 20.sp,
+                color: vert,
+                fontWeight: FontWeight.w600,
               ),
-              SizedBox(height: 10),
-              Container(
-                // taille du conteneur
-                height: 40.h,
-                //positionnement du texte dans la barre
-                padding: EdgeInsets.symmetric(horizontal: 10.w),
-                // decoration du conteneur de la barre de recherche
-                decoration: BoxDecoration(
-                  // couleur de la barre de recherche
-                  color: colorcarte,
-                  borderRadius: BorderRadius.circular(25.r),
-                ),
-                // mise en place du texte field
-                child: Container(
-                  padding: EdgeInsets.only(bottom: 11.h),
-                  // espacement du texte à l'interieur de la barre
-                  child: TextField(
-                    // controller pour rendre la barre cliquage et dynamique,
-                    controller: _searchController,
-                    autofocus: false,
-                    onChanged: (value) {
-                      setState(() {
-                        searchText = value;
-                      });
-                    },
-                    style: GoogleFonts.notoSans(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w500,
+            ),
+            SizedBox(height: 2.h),
+            Text(
+              'Avec prise en charge',
+              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                fontSize: 18.sp,
+                color: Colors.grey.shade500,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            // espacement
+            SizedBox(height: 15.h),
+            // espacement
+            Container(
+              // taille du conteneur
+              height: 44.h,
+              //positionnement du texte dans la barre
+              padding: EdgeInsets.symmetric(horizontal: 10.w),
+              // decoration du conteneur de la barre de recherche
+              decoration: BoxDecoration(
+                // couleur de la barre de recherche
+                color: colorcarte,
+                borderRadius: BorderRadius.circular(25.r),
+              ),
+              // mise en place du texte field
+              child: Container(
+                padding: EdgeInsets.only(bottom: 11.h),
+                // espacement du texte à l'interieur de la barre
+                child: TextField(
+                  cursorColor: vert,
+                  // controller pour rendre la barre cliquage et dynamique,
+                  controller: _searchController,
+                  autofocus: false,
+                  onChanged: (value) {
+                    setState(() {
+                      searchText = value;
+                    });
+                  },
+                  style: GoogleFonts.notoSans(
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  // mise en place du l'icone recherche
+                  decoration: InputDecoration(
+                    icon: Container(
+                      // espacement de l'icone dans la barre recherche
+                      padding: EdgeInsets.only(top: 10.h, left: 5.w),
+                      child: Icon(Icons.search, color: vert),
                     ),
-                    // mise en place du l'icone recherche
-                    decoration: InputDecoration(
-                      icon: Container(
-                        // espacement de l'icone dans la barre recherche
-                        padding: EdgeInsets.only(top: 10.h, left: 5.w),
-                        child: Icon(
-                          Icons.search,
-                          color: Theme.of(context).colorScheme.secondary,
-                        ),
-                      ),
-                      // texte à l'interieur de la barre de recherche
-                      hintText: "Vous cherchez...",
-                      hintStyle: GoogleFonts.notoSans(
-                        fontSize: 14.sp,
-                        color: Theme.of(context).colorScheme.secondary,
-                      ),
-                      // pour afficher la croix de supression de la recherche
-                      // mise en place de supression
-                      border: InputBorder.none,
-                      suffixIcon:
-                          searchText.isNotEmpty
-                              ? IconButton(
-                                icon: const Icon(Icons.close),
-                                onPressed: () {
-                                  setState(() {
-                                    searchText = "";
-                                    // supression de la recherche
-                                    _searchController.clear();
-                                  });
-                                },
-                              )
-                              : null,
+                    // texte à l'interieur de la barre de recherche
+                    hintText: "Vous cherchez...",
+                    hintStyle: GoogleFonts.notoSans(
+                      fontSize: 14.sp,
+                      color: Colors.grey.shade400,
                     ),
+                    // pour afficher la croix de supression de la recherche
+                    // mise en place de supression
+                    border: InputBorder.none,
+                    suffixIcon:
+                        searchText.isNotEmpty
+                            ? IconButton(
+                              icon: const Icon(Icons.close),
+                              onPressed: () {
+                                setState(() {
+                                  searchText = "";
+                                  // supression de la recherche
+                                  _searchController.clear();
+                                });
+                              },
+                            )
+                            : null,
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
         //Debut du tabBarr pour afficher les differents onglets
         bottom: TabBar(
@@ -181,9 +186,9 @@ class _MedicamentAssuranceState extends State<MedicamentAssurance>
           indicatorColor: vert,
           // taille de l'indicateur
           indicatorWeight: 5.sp,
-          labelColor: Theme.of(context).colorScheme.primary,
+          labelColor: vert,
           // couleur pour les onglets non selectionné
-          unselectedLabelColor: Theme.of(context).colorScheme.secondary,
+          unselectedLabelColor: Colors.grey.shade400,
           tabs: categories.map((cat) => Tab(text: cat)).toList(),
         ),
       ),

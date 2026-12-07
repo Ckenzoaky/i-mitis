@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:mitis/views/database/activitespharma/pharmacie_service.dart';
+import 'package:mitis/views/database/datamedicament/catalog_card.dart';
 
 class CartePharmacies extends StatefulWidget {
   const CartePharmacies({super.key});
@@ -18,6 +19,10 @@ class _CartePharmaciesState extends State<CartePharmacies> {
   final MapController mapController = MapController();
 
   late Future<List<Map<String, dynamic>>> pharmacies;
+  // couleur utiliser comme couleur principale
+  static const Color vert = Color.fromRGBO(118, 170, 70, 1.0);
+  //couleur à l'interrieure des cartes
+  static const Color colorcarte = Color.fromARGB(137, 229, 242, 222);
 
   Position? positionUtilisateur;
 
@@ -89,7 +94,7 @@ class _CartePharmaciesState extends State<CartePharmacies> {
               Text(
                 pharmacie['nom'] ?? 'Pharmacie',
                 style: TextStyle(
-                  color: Color.fromRGBO(118, 170, 70, 1.0),
+                  color: vert,
                   fontSize: 22.sp,
                   fontWeight: FontWeight.bold,
                 ),
@@ -136,44 +141,57 @@ class _CartePharmaciesState extends State<CartePharmacies> {
       // couleur background corps
       backgroundColor: Color(0xffffffff),
       appBar: AppBar(
+        toolbarHeight: 90,
         // couleur background appbar
         backgroundColor: const Color(0xffffffff),
         // couleur de l'icone de rafraichisssement
-        foregroundColor: Color.fromRGBO(118, 170, 70, 1.0),
-        title: Padding(
-          padding: EdgeInsets.only(top: 25.h),
-          child: Center(
-            child: Text(
-              'Acces cartes Pharmacies',
-              style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                fontSize: 22.sp,
-                color: const Color.fromRGBO(118, 170, 70, 1.0),
-                fontWeight: FontWeight.w600,
+        foregroundColor: vert,
+        title: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Carte pharmacie',
+                style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                  fontSize: 20.sp,
+                  color: vert,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-            ),
+              SizedBox(height: 2.h),
+              Text(
+                'Oriente toi avec à la carte',
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                  fontSize: 18.sp,
+                  color: Colors.grey.shade500,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
           ),
         ),
         actions: [
           Padding(
-            padding: EdgeInsets.only(top: 18.h),
+            padding: const EdgeInsets.only(bottom: 15),
             child: IconButton(
               onPressed: _actualiser,
               icon: const Icon(Icons.refresh),
-              iconSize: 30,
+              iconSize: 28,
               tooltip: 'Actualiser',
             ),
           ),
         ],
       ),
-
       body: FutureBuilder<List<Map<String, dynamic>>>(
         future: pharmacies,
-
+        // indicateur de chargement en circle
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(
+              // mise en place de la decoration du circle de chargement
               child: CircularProgressIndicator(
-                backgroundColor: Color.fromRGBO(118, 170, 70, 1.0),
+                backgroundColor: colorcarte,
+                color: CatalogCard.vert,
               ),
             );
           }

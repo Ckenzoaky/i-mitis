@@ -40,7 +40,7 @@ class _HomePageState extends State<HomePage> {
               children: [
                 // espace entre le haut de l'écran et le début du corps de la page d'accueil
                 SizedBox(height: 10.h),
-                //logo slogan et utilisateur 
+                //logo slogan et utilisateur
                 Column(children: [UserMitis()]),
                 // Espacement
                 SizedBox(height: 15.h),

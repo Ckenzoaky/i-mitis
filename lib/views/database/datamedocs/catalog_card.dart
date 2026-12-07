@@ -36,6 +36,8 @@ class CatalogMedoc extends StatelessWidget {
                 description: catalogItem.description,
                 price: catalogItem.price,
                 statut:catalogItem.statut,
+                source:catalogItem.source,
+                details:catalogItem.details,
               ),
             ),
         child: Container(

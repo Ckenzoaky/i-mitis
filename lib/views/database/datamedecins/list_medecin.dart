@@ -6,6 +6,8 @@ class Medecin {
   final String detailshomeswork;
   final String statut;
   final String contact;
+  final String localisation;
+  final String categorie;
   Medecin({
     required this.name,
     required this.image,
@@ -14,5 +16,7 @@ class Medecin {
     required this.detailshomeswork,
     required this.statut,
     required this.contact,
+    required this.localisation,
+    required this.categorie,
   });
 }

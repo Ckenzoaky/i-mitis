@@ -12,7 +12,7 @@ class DemoListMedecin extends StatelessWidget {
           "Travaille au CHU d'angondje, La clinique Saint-Auguste",
       image: "assets/images/Logo_doctor.png",
       statut: 'Actuellement en conger',
-      contact: '074 25 65 36',
+      contact: '074 25 65 36', localisation: 'generaliste', categorie: '',
     ),
     Medecin(
       name: 'Dr XXXXXXXXXX',
@@ -22,7 +22,7 @@ class DemoListMedecin extends StatelessWidget {
           "Travaille au CHU d'angondje, La clinique Saint-Auguste",
       image: "assets/images/Logo_doctor.png",
       statut: 'Actuellement en fonction',
-      contact: '076 15 00 31',
+      contact: '076 15 00 31', localisation: 'pediatre', categorie: '',
     ),
   ];
   DemoListMedecin({super.key});

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+/*import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:mitis/controllers/search_doctor.dart';
@@ -19,6 +19,11 @@ class Consultation extends StatefulWidget {
 }
 
 class _ConsultationState extends State<Consultation> {
+    // mise en place des couleurs
+  // couleur utiliser comme couleur principale
+  static const Color vert = Color.fromRGBO(118, 170, 70, 1.0);
+  //couleur à l'interrieure des cartes
+  static const Color colorcarte = Color.fromARGB(137, 229, 242, 222);
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -35,11 +40,6 @@ class _ConsultationState extends State<Consultation> {
             child: Column(
               //IMAGE
               children: [
-                SizedBox(
-                  width: 130.w,
-                  height: 50.h,
-                  child: SvgPicture.asset(AppStyle.image3),
-                ),
                 //LA MARGE ENTRE L'IMAGE ET LE TEXTE
                 SizedBox(height: 5.h),
                 //TEXTE
@@ -60,22 +60,22 @@ class _ConsultationState extends State<Consultation> {
                   ),
                 ),
                 //LA MARGE ENTRE LES CHAMPS
-                SizedBox(height: SizeConfig.blockSizeVertical! * 2),
+                SizedBox(height: 20.h),
               ],
             ),
           ),
           Column(children: [SearchDoctor()]),
-          SizedBox(height: SizeConfig.blockSizeVertical! * 4),
+          SizedBox(height: 20.h),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 4.h),
             child: GridView.builder(
               shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
+              physics: const NeverScrollableScrollPhysics(),
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: 15.w,
                 mainAxisSpacing: 10.h,
-                childAspectRatio: 0.66.w,
+                childAspectRatio: 0.60,
               ),
               // APPELLE DE LA CLASS CATALOGCARD POUR AFFICHER LES ELEMENTS DANS LA GRILLE
               // POUR MODIFIER LES ELEMENTS DANS LA GRILLE, ON VA CHANGER LES PARAMETRES DANS DEMO_DATA, CATALOG_CARD ET MENU_ITEM
@@ -85,6 +85,50 @@ class _ConsultationState extends State<Consultation> {
                       CatalogHome(catalogItem: demoData2[index]),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}*/
+
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:mitis/controllers/search_doctor.dart';
+
+class Consultation extends StatelessWidget {
+  const Consultation({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF5F6F9),
+      body: ListView(
+        children: [
+          SizedBox(height: 15.h),
+          Center(
+            child: Column(
+              children: [
+                Text(
+                  "Consulter",
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 20.sp,
+                    color: Colors.black,
+                  ),
+                ),
+                Text(
+                  "Médecins disponibles",
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 18.sp,
+                    color: Colors.grey,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SearchDoctor(),
+          SizedBox(height: 30.h),
         ],
       ),
     );
