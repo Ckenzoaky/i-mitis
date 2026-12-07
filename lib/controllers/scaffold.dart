@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mitis/views/pages/accueil.dart';
-import 'package:mitis/views/pages/consultation.dart';
 import 'package:mitis/views/pages/list_pharmacie_api.dart';
 import 'package:mitis/views/pages/mapville.dart';
+import 'package:mitis/views/pages/medicament_assurance.dart';
 import 'package:mitis/views/pages/mon_activite.dart';
-import 'package:mitis/views/pages/search.dart';
+
 
 class MyScaffoldPagState extends StatefulWidget {
   const MyScaffoldPagState({super.key});
@@ -20,7 +20,7 @@ class __MyScaffoldPagStateState extends State<MyScaffoldPagState> {
     const ListeTestPharmacie(),
     const CartePharmacies(),
     const MonActivite(),
-    const Consultation(),
+    const MedicamentAssurance(),
   ];
 
   int index = 0;

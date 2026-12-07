@@ -121,7 +121,6 @@ class _SearchState extends State<Search> {
               ],
             ),
             //LISTES DES PHARMACIES AVEC LES DETALLES DES MEDICAMENTS
-            //P
             child: Column(
               children: [
                 Row(

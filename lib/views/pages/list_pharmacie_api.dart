@@ -177,9 +177,9 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
                 ),
               ],
             ),
-
+            // espacement entre les elements
             const SizedBox(height: 20),
-
+          // liste des infomartions des pharmacies affichées
             info(Icons.location_on, pharmacie['adresse']),
 
             info(Icons.location_city, pharmacie['ville']),
@@ -188,6 +188,9 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
 
             info(Icons.phone, pharmacie['telephone']),
 
+            info(Icons.nights_stay_sharp, pharmacie['de_garde']),
+
+            // affichage des kilometre
             if (distance != double.infinity)
               info(Icons.near_me, '${distance.toStringAsFixed(1)} km de vous'),
           ],
@@ -195,15 +198,15 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
       ),
     );
   }
-
+      // affichage des icons data et les elements de la liste
   Widget info(IconData icon, dynamic valeur) {
     if (valeur == null ||
         valeur.toString().isEmpty ||
         valeur == 'Non disponible') {
       return const SizedBox.shrink();
     }
-    // mise en place des elements a l'interieure du conteneur
-    // couleur text et tailles des elements a l'interieure du conteneur
+    // mise en place des elements à l'interieure du conteneur
+    // couleur texte et tailles des elements à l'interieure du conteneur
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 4.h),
       child: Row(
@@ -232,7 +235,7 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
     return Container(
       color: Colors.white,
       child: Padding(
-        padding: const EdgeInsets.only(top: 25),
+        padding: EdgeInsets.only(top: 20.h),
         child: Scaffold(
           backgroundColor: Colors.white,
           appBar: AppBar(
@@ -241,9 +244,9 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
             title: Text(
               'Acces rapide aux Pharmacies',
               style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                fontSize: 23.sp,
+                fontSize: 22.sp,
                 color: const Color.fromRGBO(118, 170, 70, 1.0),
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
               ),
             ),
             // mise en place de tab pour afficher les 3 onglets
@@ -260,7 +263,7 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
                   indicatorWeight: 5,
                   // mise en place des icone et nom des onglets
                   // taille des onglets
-                  tabs: [
+                  tabs: const [
                     Tab(icon: Icon(Icons.list, size: 22), text: 'Toutes'),
                     Tab(icon: Icon(Icons.near_me, size: 22), text: 'Proches'),
                     Tab(
@@ -268,7 +271,7 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
                       text: 'Ouvertes',
                     ),
                     Tab(
-                      icon: Icon(Icons.nightlight_round, size: 22),
+                      icon: Icon(Icons.nights_stay_sharp, size: 22),
                       text: 'De garde',
                     ),
                   ],

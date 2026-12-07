@@ -140,22 +140,28 @@ class _CartePharmaciesState extends State<CartePharmacies> {
         backgroundColor: const Color(0xffffffff),
         // couleur de l'icone de rafraichisssement
         foregroundColor: Color.fromRGBO(118, 170, 70, 1.0),
-        title: Center(
-          child: const Text(
-            'Pharmacies du Gabon',
-            style: TextStyle(
-              color: Color.fromRGBO(118, 170, 70, 1.0),
-              fontSize: 24,
-              fontWeight: FontWeight.w700,
+        title: Padding(
+          padding: EdgeInsets.only(top: 25.h),
+          child: Center(
+            child: Text(
+              'Acces cartes Pharmacies',
+              style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                fontSize: 22.sp,
+                color: const Color.fromRGBO(118, 170, 70, 1.0),
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ),
         actions: [
-          IconButton(
-            onPressed: _actualiser,
-            icon: const Icon(Icons.refresh),
-            iconSize: 30,
-            tooltip: 'Actualiser',
+          Padding(
+            padding: EdgeInsets.only(top: 18.h),
+            child: IconButton(
+              onPressed: _actualiser,
+              icon: const Icon(Icons.refresh),
+              iconSize: 30,
+              tooltip: 'Actualiser',
+            ),
           ),
         ],
       ),
@@ -165,7 +171,11 @@ class _CartePharmaciesState extends State<CartePharmacies> {
 
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(
+              child: CircularProgressIndicator(
+                backgroundColor: Color.fromRGBO(118, 170, 70, 1.0),
+              ),
+            );
           }
 
           if (snapshot.hasError) {
@@ -185,9 +195,9 @@ class _CartePharmaciesState extends State<CartePharmacies> {
 
             options: MapOptions(
               initialCenter: const LatLng(0.39, 9.45),
-              initialZoom: 6,
-              minZoom: 5,
-              maxZoom: 18,
+              initialZoom: 12,
+              minZoom: 12,
+              maxZoom: 20,
             ),
 
             children: [
@@ -221,7 +231,7 @@ class _CartePharmaciesState extends State<CartePharmacies> {
                           _afficherDetails(pharmacie);
                         },
                         child: const Icon(
-                          Icons.local_pharmacy,
+                          Icons.local_pharmacy_outlined,
                           color: Color.fromRGBO(118, 170, 70, 1.0),
                           size: 38,
                         ),

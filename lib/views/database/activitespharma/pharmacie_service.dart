@@ -83,7 +83,7 @@ class PharmacieService {
           'horaires': tags['opening_hours'] ?? 'Indisponible',
           'latitude': position['lat'],
           'longitude': position['lon'],
-          'de_garde': tags['garde'] == 'yes' || tags['on_duty'] == 'yes',
+          'de_garde': tags['garde'] == 'yes'|| tags['on_duty'] == 'yes',
         };
       }).toList();
     } catch (e) {
