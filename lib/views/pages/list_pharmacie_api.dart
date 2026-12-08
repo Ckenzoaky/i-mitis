@@ -240,6 +240,28 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
     );
   }
 
+  // mise de la taille des boutons du tabar
+  Widget _buildTab(IconData icon, String titre) {
+    return Tab(
+      height: 48.h,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 4.h),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(30.r),
+          border: Border.all(color: vert, width: 1.w),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 18.sp),
+            SizedBox(width: 6.w),
+            Text(titre),
+          ],
+        ),
+      ),
+    );
+  }
+
   // debut du corps de la page
   // titre de la page et mise en page couleur taille ...
   @override
@@ -265,7 +287,7 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
               ),
               SizedBox(height: 2.h),
               Text(
-                'trouve une pharmacie proche',
+                'Trouve une pharmacie proche',
                 style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                   fontSize: 18.sp,
                   color: Colors.grey.shade500,
@@ -288,25 +310,47 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
           ],
           // mise en place de tab pour afficher les 3 onglets
           bottom: PreferredSize(
-            preferredSize: Size.fromHeight(40),
-            child: TabBar(
-              controller: tabController,
-              isScrollable: true,
-              labelColor: vert,
-              unselectedLabelColor: Colors.grey.shade400,
-              indicatorColor: vert,
-              indicatorWeight: 5,
-              // mise en place des icone et nom des onglets
-              // taille des onglets
-              tabs: const [
-                Tab(icon: Icon(Icons.list, size: 20), text: 'Toutes'),
-                Tab(icon: Icon(Icons.near_me, size: 20), text: 'Proches'),
-                Tab(icon: Icon(Icons.access_time, size: 20), text: 'Ouvertes'),
-                Tab(
-                  icon: Icon(Icons.nights_stay_sharp, size: 20),
-                  text: 'De garde',
+            preferredSize: Size.fromHeight(20.h),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Container(
+                color: Colors.white,
+                child: TabBar(
+                  controller: tabController,
+                  isScrollable: true,
+                  tabAlignment:
+                      TabAlignment.start, // alinement du tabbar au debut
+                  dividerColor: Colors.transparent, // supression de la ligne
+                  indicatorColor:
+                      Colors.transparent, // la couleur en bas du texte
+                  // la couleur du texte dans le bouton
+                  labelColor: Colors.white,
+                  unselectedLabelColor: Colors.grey,
+                  // le style du texte
+                  labelStyle: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  indicatorWeight: 5,
+                  // la couleur de font du bouton selectionner
+                  indicator: BoxDecoration(
+                    color: vert,
+                    borderRadius: BorderRadius.circular(30.r),
+                  ),
+                  // la taille du bouton
+                  indicatorPadding: EdgeInsets.symmetric(vertical: 8.h),
+                  labelPadding: EdgeInsets.symmetric(horizontal: 6.w),
+                  // mise en place des icone et nom des onglets
+                  // taille des onglets
+                  tabs: [
+                    // appelle de la classe _buildtab pour afficher les elements
+                    _buildTab(Icons.list, 'Toutes'),
+                    _buildTab(Icons.near_me, 'Proches'),
+                    _buildTab(Icons.access_time, 'Ouvertes'),
+                    _buildTab(Icons.nights_stay_sharp, 'De garde'),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ),

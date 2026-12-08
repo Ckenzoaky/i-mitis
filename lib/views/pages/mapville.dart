@@ -160,7 +160,7 @@ class _CartePharmaciesState extends State<CartePharmacies> {
               ),
               SizedBox(height: 2.h),
               Text(
-                'Oriente toi avec à la carte',
+                'Oriente toi avec la carte',
                 style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                   fontSize: 18.sp,
                   color: Colors.grey.shade500,
