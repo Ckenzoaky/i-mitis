@@ -243,21 +243,10 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
   // mise de la taille des boutons du tabar
   Widget _buildTab(IconData icon, String titre) {
     return Tab(
-      height: 48.h,
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 4.h),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(30.r),
-          border: Border.all(color: vert, width: 1.w),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 18.sp),
-            SizedBox(width: 6.w),
-            Text(titre),
-          ],
-        ),
+      height: 45.h,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [Icon(icon, size: 18.sp), SizedBox(width: 6.w), Text(titre)],
       ),
     );
   }
@@ -310,46 +299,53 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
           ],
           // mise en place de tab pour afficher les 3 onglets
           bottom: PreferredSize(
-            preferredSize: Size.fromHeight(20.h),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: Container(
-                color: Colors.white,
-                child: TabBar(
-                  controller: tabController,
-                  isScrollable: true,
-                  tabAlignment:
-                      TabAlignment.start, // alinement du tabbar au debut
-                  dividerColor: Colors.transparent, // supression de la ligne
-                  indicatorColor:
-                      Colors.transparent, // la couleur en bas du texte
-                  // la couleur du texte dans le bouton
-                  labelColor: Colors.white,
-                  unselectedLabelColor: Colors.grey,
-                  // le style du texte
-                  labelStyle: TextStyle(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  indicatorWeight: 5,
-                  // la couleur de font du bouton selectionner
-                  indicator: BoxDecoration(
-                    color: vert,
-                    borderRadius: BorderRadius.circular(30.r),
-                  ),
-                  // la taille du bouton
-                  indicatorPadding: EdgeInsets.symmetric(vertical: 8.h),
-                  labelPadding: EdgeInsets.symmetric(horizontal: 6.w),
-                  // mise en place des icone et nom des onglets
-                  // taille des onglets
-                  tabs: [
-                    // appelle de la classe _buildtab pour afficher les elements
-                    _buildTab(Icons.list, 'Toutes'),
-                    _buildTab(Icons.near_me, 'Proches'),
-                    _buildTab(Icons.access_time, 'Ouvertes'),
-                    _buildTab(Icons.nights_stay_sharp, 'De garde'),
-                  ],
+            preferredSize: Size.fromHeight(30.h),
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+              color: Colors.white,
+              child: TabBar(
+                controller: tabController,
+                isScrollable: true,
+                tabAlignment:
+                    TabAlignment.start, // alinement du tabbar au debut
+                dividerColor: Colors.transparent, // supression de la ligne
+                indicatorColor:
+                    Colors.transparent, // la couleur en bas du texte
+                // la couleur du texte dans le bouton
+                labelColor: Colors.white,
+                unselectedLabelColor: vert,
+                // le style du texte
+                labelStyle: TextStyle(
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w600,
                 ),
+                unselectedLabelStyle: TextStyle(
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w600,
+                ),
+                labelPadding: EdgeInsets.symmetric(horizontal: 16.w),
+                indicatorWeight: 5,
+                // la couleur de font du bouton selectionner
+                indicatorSize: TabBarIndicatorSize.tab,
+                indicator: BoxDecoration(
+                  color: vert,
+                  borderRadius: BorderRadius.circular(30.r),
+                ),
+                // la taille du bouton
+                indicatorPadding: EdgeInsets.symmetric(
+                  vertical: 5.h,
+                  horizontal: 1.w,
+                ),
+
+                // mise en place des icone et nom des onglets
+                // taille des onglets
+                tabs: [
+                  // appelle de la classe _buildtab pour afficher les elements
+                  _buildTab(Icons.list, 'Toutes'),
+                  _buildTab(Icons.near_me, 'Proches'),
+                  _buildTab(Icons.access_time, 'Ouvertes'),
+                  _buildTab(Icons.nights_stay_sharp, 'De garde'),
+                ],
               ),
             ),
           ),
@@ -370,7 +366,14 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
             }
             // ici c'est pour afficher les erreurs pendant le chargement
             if (snapshot.hasError) {
-              return Center(child: Text('Erreur : ${snapshot.error}'));
+              return Center(
+                child: Center(
+                  child: Text(
+                    'Erreur : ${snapshot.error}',
+                    style: TextStyle(color: Colors.red),
+                  ),
+                ),
+              );
             }
 
             final liste = snapshot.data ?? [];

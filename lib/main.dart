@@ -4,6 +4,7 @@ import 'package:mitis/controllers/discuter_appel.dart';
 import 'package:mitis/controllers/scaffold.dart';
 import 'package:mitis/views/database/activitespharma/liste_pharmacies.dart';
 import 'package:mitis/views/database/dataactualite/medocs_details.dart';
+import 'package:mitis/views/pages/aide_medecin.dart';
 import 'package:mitis/views/pages/mapville.dart';
 import 'package:mitis/views/pages/mon_activite.dart';
 import 'package:mitis/views/pages/start/loading_page.dart';
@@ -49,7 +50,7 @@ class MyApp extends StatelessWidget {
             '/Utilisateur': (context) => Utilisateur(),
             '/MyDiscussionPage': (context) => MyDiscussionPage(),
             '/PageStart': (context) => PageStart(),
-            '/MonActivite': (context) => MonActivite(),
+            '/AideMedecin': (context) => AideMedecin(),
             '/CartePharmacies': (context) => CartePharmacies(),
             '/ListePharmacies': (context) => ListePharmacies(),
             '/SearchRegion': (context) => SearchRegion(),

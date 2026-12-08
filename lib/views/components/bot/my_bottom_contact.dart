@@ -5,6 +5,9 @@ class MyBottomSpeak extends StatelessWidget {
   final String text;
   final VoidCallback onTap;
   const MyBottomSpeak({super.key, required this.text, required this.onTap});
+  static const Color vert = Color.fromRGBO(118, 170, 70, 1.0);
+  //couleur à l'interrieure des cartes
+  static const Color colorcarte = Color.fromARGB(137, 229, 242, 222);
 
   @override
   Widget build(BuildContext context) {
@@ -13,25 +16,29 @@ class MyBottomSpeak extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: width * 0.7,
-        height: height * 0.05,
+        width: width * 0.8,
+        height: height * 0.06,
         decoration: BoxDecoration(
-          color: Color(0xff107838),
-          borderRadius: BorderRadius.circular(12.r),
-          //border: Border.all(color: Colors.black, width: 1.w),
+          color: vert,
+          borderRadius: BorderRadius.circular(20.r),
           boxShadow: const [
-            BoxShadow(color: Colors.black, blurRadius: 4, offset: Offset(1, 2)),
+            BoxShadow(color: colorcarte, blurRadius: 5, offset: Offset(2, 3)),
           ],
         ),
-        child: Center(
-          child: Text(
-            text,
-            style: Theme.of(context).textTheme.titleMedium!.copyWith(
-              fontWeight: FontWeight.w600,
-              fontSize: 18.sp,
-              color: Color(0xffFFFFFF),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              text,
+              style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                fontWeight: FontWeight.w600,
+                fontSize: 18.sp,
+                color: Color(0xffFFFFFF),
+              ),
             ),
-          ),
+            SizedBox(width: 50.w),
+            Icon(Icons.call, color: const Color(0xffFFFFFF)),
+          ],
         ),
       ),
     );

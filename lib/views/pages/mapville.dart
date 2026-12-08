@@ -141,7 +141,7 @@ class _CartePharmaciesState extends State<CartePharmacies> {
       // couleur background corps
       backgroundColor: Color(0xffffffff),
       appBar: AppBar(
-        toolbarHeight: 90,
+        toolbarHeight: 100,
         // couleur background appbar
         backgroundColor: const Color(0xffffffff),
         // couleur de l'icone de rafraichisssement
@@ -151,7 +151,7 @@ class _CartePharmaciesState extends State<CartePharmacies> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Carte pharmacie',
+                'Carte Pharmacie',
                 style: Theme.of(context).textTheme.titleLarge!.copyWith(
                   fontSize: 20.sp,
                   color: vert,

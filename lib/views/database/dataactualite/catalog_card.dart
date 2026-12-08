@@ -9,6 +9,9 @@ class CatalogSante extends StatelessWidget {
   const CatalogSante({super.key, required this.catalogItem});
   // ICI ON MET UNE FONCTION POUR AFFICHER LE CATALOGUE DES MEDICAMENTS
   final MenuItemModels catalogItem;
+    static const Color vert = Color.fromRGBO(118, 170, 70, 1.0);
+  //couleur à l'interrieure des cartes
+  static const Color colorcarte = Color.fromARGB(137, 229, 242, 222);
 
   @override
   Widget build(BuildContext context) {

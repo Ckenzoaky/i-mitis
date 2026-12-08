@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mitis/views/components/bot/my_bottom_contact.dart';
 import 'package:mitis/views/components/styles/style.dart';
 import 'package:mitis/views/database/datamedecins/list_medecin.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class MyConsultationProfil extends StatefulWidget {
   final Medecin medecin;
@@ -20,6 +21,9 @@ const columuncolor = Color.fromRGBO(255, 255, 255, 1.0);
 
 class _MyConsultationProfilState extends State<MyConsultationProfil> {
   late PageController _pageController;
+  static const Color vert = Color.fromRGBO(118, 170, 70, 1.0);
+  //couleur à l'interrieure des cartes
+  static const Color colorcarte = Color.fromARGB(137, 229, 242, 222);
 
   @override
   void initState() {
@@ -33,37 +37,75 @@ class _MyConsultationProfilState extends State<MyConsultationProfil> {
     super.dispose();
   }
 
+  Future<void> appelerMedecin() async {
+    String numero = widget.medecin.contact.trim();
+
+    if (numero.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Le numéro de téléphone n'est pas disponible."),
+        ),
+      );
+      return;
+    }
+
+    final Uri telephone = Uri(scheme: 'tel', path: numero);
+
+    try {
+      final bool ouvert = await launchUrl(
+        telephone,
+        mode: LaunchMode.externalApplication,
+      );
+
+      if (!ouvert && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("Impossible d'ouvrir le composeur téléphonique."),
+          ),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Erreur : $e")));
+    }
+  }
+
   // ICI ON VA JUSTE APPELER LES STRINGS DEJA DEFINIE DANS LA CLASS CATALOGUE POUR
   //AFFICHER LES INFORMATIONS DES MEDECINS
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade100,
+      backgroundColor: Color((0xffffffff)),
       appBar: AppBar(
         title: Text(
           "Consultation online",
-          style: GoogleFonts.nunito(
-            color: Colors.black,
+          style: Theme.of(context).textTheme.titleMedium!.copyWith(
+            fontWeight: FontWeight.w600,
             fontSize: 20.sp,
-            fontWeight: FontWeight.w700,
+            color: vert,
           ),
         ),
         centerTitle: true,
         leading: IconButton(
-          icon: SvgPicture.asset(AppStyle.backIcon,height: 50.h,),
+          icon: Icon(Icons.arrow_back, color: vert, size: 28.sp),
           onPressed: () => Navigator.pushNamed(context, '/MyScaffoldPagState'),
         ),
-        backgroundColor: Colors.grey.shade100,
+        backgroundColor: Color((0xffffffff)),
       ),
       body: SingleChildScrollView(
         child: Container(
-          padding: EdgeInsets.only(top: 5.h),
+          padding: EdgeInsets.only(top: 5.h, left: 15.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
+                // taille du conteneur de l'image
                 height: 170.h,
                 child: PageView(
+                  // controller pour l'affichage
                   controller: _pageController,
                   children: [Image.asset(widget.medecin.image)],
                 ),
@@ -80,138 +122,95 @@ class _MyConsultationProfilState extends State<MyConsultationProfil> {
                   ),
                 ),
               ),
-              SizedBox(height: 10.h),
-              Padding(
-                padding: EdgeInsets.only(left: 15.w),
-                child: Text(
-                  'Spécialité Médicale',
-                  style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 20.sp,
-                  ),
+              SizedBox(height: 15.h),
+              Text(
+                'Spécialité Médicale',
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 20.sp,
                 ),
               ),
               SizedBox(height: 1.h),
               //Mise en page de la specialisation
               //Description des specialisations du medecin
-              Padding(
-                padding: EdgeInsets.only(left: 15.w),
-                child: Text(
-                  widget.medecin.description,
-                  style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 18.sp,
-                    color: Colors.grey.shade600,
-                  ),
+              Text(
+                widget.medecin.description,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 18.sp,
+                  color: Colors.grey.shade600,
                 ),
               ),
               //Mise en page du texte sur les medecins
               SizedBox(height: 10.h),
               //infomation sur le medecin par rapport a son lieu de travail
-              Padding(
-                padding: EdgeInsets.only(left: 15.w),
-                child: Text(
-                  'Lieu de fonction',
-                  style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 20.sp,
-                  ),
+              Text(
+                'Lieu de fonction',
+                style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 20.sp,
                 ),
               ),
               //Epacement entre le titre du medecin et les information sur les medecins
               SizedBox(height: 5.h),
               //infomation sur la specialite du medecin
-              Padding(
-                padding: EdgeInsets.only(left: 15.w),
-                child: Text(
-                  widget.medecin.detailshomeswork,
-                  style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 18.sp,
-                    color: Colors.grey.shade600,
-                  ),
+              Text(
+                widget.medecin.detailshomeswork,
+                style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 18.sp,
+                  color: Colors.grey.shade600,
                 ),
               ),
               SizedBox(height: 10.h),
-              Padding(
-                padding: EdgeInsets.only(left: 15.w),
-                child: Text(
-                  'Consultation',
-                  style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 20.sp,
-                  ),
+              Text(
+                'Consultation',
+                style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 20.sp,
                 ),
               ),
               //Epacement entre le titre du medecin et les information sur les medecins
               SizedBox(height: 1.h),
               //infomation sur la specialite du medecin
-              Padding(
-                padding: EdgeInsets.only(left: 15.w),
-                child: Text(
-                  widget.medecin.consultation,
-                  style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 16.sp,
-                    color: Colors.grey.shade600,
-                  ),
+              Text(
+                widget.medecin.consultation,
+                style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 16.sp,
+                  color: Colors.grey.shade600,
                 ),
               ),
               SizedBox(height: 10.h),
-              Padding(
-                padding: EdgeInsets.only(left: 15.w),
-                child: Text(
-                  'Statut',
-                  style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 20.sp,
-                  ),
+              Text(
+                'Statut',
+                style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 20.sp,
                 ),
               ),
               //Epacement entre le titre du medecin et les information sur les medecins
               SizedBox(height: 1.h),
               //infomation sur la specialite du medecin
-              Padding(
-                padding: EdgeInsets.only(left: 15.w),
-                child: Text(
-                  widget.medecin.statut,
-                  style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 18.sp,
-                    color: Colors.grey.shade600,
-                  ),
+              Text(
+                widget.medecin.statut,
+                style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 18.sp,
+                  color: Colors.grey.shade600,
                 ),
               ),
-              SizedBox(height: 5.h),
-              Padding(
-                padding: EdgeInsets.only(left: 15.w),
-                child: Text(
-                  "Contact ci-dessous",
-                  style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 20.sp,
-                  ),
-                ),
-              ),
+
               SizedBox(height: 15.h),
               Center(
-                child: Column(
-                  children: [
-                    MyBottomSpeak(
-                      text: 'Discuter',
-                      onTap:
-                          () =>
-                              Navigator.pushNamed(context, '/MyDiscussionPage'),
-                    ),
-                  ],
-                ),
+                child: MyBottomSpeak(text: 'Appeler', onTap: appelerMedecin),
               ),
             ],
           ),
         ),
       ),
 
-          //BOUTONS EN FORME BOTTOM BAR A REUTULISER
+      //BOUTONS EN FORME BOTTOM BAR A REUTULISER
 
       /* bottomNavigationBar: Container(
         padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 10.h),

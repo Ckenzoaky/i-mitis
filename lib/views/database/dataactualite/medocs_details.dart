@@ -15,6 +15,9 @@ class MedocsDetailss extends StatefulWidget {
 
 class _MedocsDetailssState extends State<MedocsDetailss> {
   late PageController _pageController;
+  static const Color vert = Color.fromRGBO(118, 170, 70, 1.0);
+  //couleur à l'interrieure des cartes
+  static const Color colorcarte = Color.fromARGB(137, 229, 242, 222);
 
   @override
   void initState() {
@@ -37,24 +40,24 @@ class _MedocsDetailssState extends State<MedocsDetailss> {
       appBar: AppBar(
         title: Text(
           "Detail Medicament",
-          style: GoogleFonts.nunito(
-            color: Colors.black,
-            fontSize: 18.sp,
-            fontWeight: FontWeight.w700,
+          style: Theme.of(context).textTheme.titleLarge!.copyWith(
+            fontSize: 20.sp,
+            color: vert,
+            fontWeight: FontWeight.w600,
           ),
         ),
         centerTitle: true,
         leading: IconButton(
           icon: Center(
-            child: SvgPicture.asset(AppStyle.backIcon, height: 50.h),
+            child: Icon(Icons.arrow_back_ios, color: vert, size: 28.sp),
           ),
           onPressed: () => Navigator.pop(context),
         ),
-        backgroundColor: Colors.grey.shade100,
+        backgroundColor: Color(0xffffffff),
       ),
       body: SingleChildScrollView(
         child: Container(
-          padding: EdgeInsets.only(top: 30.h),
+          padding: EdgeInsets.only(top: 30.h, left: 10.w, right: 10.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -227,8 +230,7 @@ class _MedocsDetailssState extends State<MedocsDetailss> {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 10.w),
                 child: Text(
-                  widget.infosmedoc.source ??
-                      '',
+                  widget.infosmedoc.source ?? '',
                   textAlign: TextAlign.justify,
                   style: Theme.of(context).textTheme.titleMedium!.copyWith(
                     fontWeight: FontWeight.w700,
@@ -255,8 +257,7 @@ class _MedocsDetailssState extends State<MedocsDetailss> {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 10.w),
                 child: Text(
-                  widget.infosmedoc.details ??
-                      '',
+                  widget.infosmedoc.details ?? '',
                   textAlign: TextAlign.justify,
                   style: Theme.of(context).textTheme.titleMedium!.copyWith(
                     fontWeight: FontWeight.w700,
