@@ -1,4 +1,4 @@
-import 'package:firebase_auth/firebase_auth.dart';
+/*import 'package:firebase_auth/firebase_auth.dart';
 
 //CONFIGURATION DE L'AUTHENTIFICATION
 class Auth {
@@ -32,4 +32,4 @@ class Auth {
       password: password,
     );
   }
-}
+}*/

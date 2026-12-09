@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mitis/views/components/bot/my_sign_in_button.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 // Page d'inscription pour les utilisateurs qui se connecte pour la premiere fois.
 // Si l'utilisateur à un compte, il va sauter directement la page d'inscription et aller directement à la page d'accueil;
@@ -12,6 +13,136 @@ class Inscription extends StatefulWidget {
 }
 
 class _InscriptionState extends State<Inscription> {
+  // Pour liberer les controluers
+  @override
+  void dispose() {
+    nomController.dispose();
+    prenomController.dispose();
+    ageController.dispose();
+    telephoneController.dispose();
+    antecedentsController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+
+    super.dispose();
+  }
+
+  // mise place de la fonction pour recuperer les données de l'utilisateur
+  // les antecedants seront mis a coté dans une table securisé
+
+  Future<void> creerCompte() async {
+    final nom = nomController.text.trim();
+    final prenom = prenomController.text.trim();
+    final age = ageController.text.trim();
+    final telephone = telephoneController.text.trim();
+    final email = emailController.text.trim();
+    final password = passwordController.text;
+
+    if (nom.isEmpty ||
+        prenom.isEmpty ||
+        age.isEmpty ||
+        telephone.isEmpty ||
+        email.isEmpty ||
+        password.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Veuillez remplir tous les champs obligatoires.'),
+        ),
+      );
+      return;
+    }
+
+    if (int.tryParse(age) == null || int.parse(age) <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Veuillez saisir un âge valide.')),
+      );
+      return;
+    }
+
+    if (password.length < 6) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Le mot de passe doit contenir au moins 6 caractères.'),
+        ),
+      );
+      return;
+    }
+
+    setState(() => isLoading = true);
+
+    try {
+      final supabase = Supabase.instance.client;
+
+      final response = await supabase.auth.signUp(
+        email: email,
+        password: password,
+
+        // chemin de redirection apres le message de confirmation
+        emailRedirectTo: 'mitis://login-callback',
+        // date pour enregistré les information
+        data: {
+          'name': '$nom $prenom',
+          'age': int.parse(age),
+          'phone': telephone,
+        },
+      );
+
+      if (!mounted) return;
+
+      if (response.session != null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Votre compte a été créé avec succès !'),
+          ),
+        );
+
+        Navigator.pushReplacementNamed(context, '/PageStart');
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Inscription enregistrée. Vérifiez votre email pour confirmer votre compte.',
+            ),
+          ),
+        );
+      }
+    } on AuthException catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(e.message)));
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Une erreur est survenue : $e')));
+    } finally {
+      if (mounted) {
+        setState(() => isLoading = false);
+      }
+    }
+  }
+
+  // ajout de controleur pour que cela soit interactif avec supabase
+  final nomController = TextEditingController();
+  final prenomController = TextEditingController();
+  final ageController = TextEditingController();
+  final telephoneController = TextEditingController();
+  final antecedentsController = TextEditingController();
+
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+
+  bool isLoading = false;
+  // fin des controler
+  // mise en place des couleurs
+  // couleur utiliser comme couleur principale
+  static const Color vert = Color.fromRGBO(118, 170, 70, 1.0);
+  //couleur à l'interrieure des cartes
+
+  //fin de couleur
   @override
   Widget build(BuildContext context) {
     // Mise en place du corps
@@ -59,15 +190,16 @@ class _InscriptionState extends State<Inscription> {
               child: Column(
                 children: [
                   TextFormField(
+                    controller: nomController,
                     // couleur du curseur du champ de texte
-                    cursorColor: const Color.fromRGBO(118, 170, 70, 1.0),
+                    cursorColor: vert,
                     decoration: InputDecoration(
                       focusedBorder: OutlineInputBorder(
                         // bordure du champ de texte lorsqu'il est sélectionné
                         borderRadius: BorderRadius.circular(100.r),
                         borderSide: BorderSide(
                           // couleur de la bordure du champ de texte lorsqu'il est sélectionné
-                          color: const Color.fromRGBO(118, 170, 70, 1.0),
+                          color: vert,
                           width: 1.5,
                         ),
                       ),
@@ -85,6 +217,7 @@ class _InscriptionState extends State<Inscription> {
                   SizedBox(height: 10.h),
                   // espacement entre les champs du formulaire d'inscription
                   TextFormField(
+                    controller: prenomController,
                     // couleur du curseur du champ de texte
                     cursorColor: const Color.fromRGBO(118, 170, 70, 1.0),
                     decoration: InputDecoration(
@@ -111,6 +244,7 @@ class _InscriptionState extends State<Inscription> {
                   SizedBox(height: 10.h),
                   // fin de l'espacement entre les champs du formulaire d'inscription
                   TextField(
+                    controller: ageController,
                     // type de clavier pour le champ de texte
                     cursorColor: const Color.fromRGBO(118, 170, 70, 1.0),
                     keyboardType: TextInputType.number,
@@ -136,6 +270,7 @@ class _InscriptionState extends State<Inscription> {
                   SizedBox(height: 10.h),
                   // fin de l'espacement entre les champs du formulaire d'inscription
                   TextFormField(
+                    controller: telephoneController,
                     keyboardType: TextInputType.number,
                     cursorColor: const Color.fromRGBO(118, 170, 70, 1.0),
                     decoration: InputDecoration(
@@ -160,11 +295,45 @@ class _InscriptionState extends State<Inscription> {
                   ),
                   // espacement entre les champs du formulaire d'inscription
                   SizedBox(height: 10.h),
+                  TextFormField(
+                    controller: emailController,
+                    keyboardType: TextInputType.emailAddress,
+                    decoration: InputDecoration(
+                      prefixIcon: const Icon(Icons.email),
+                      labelText: 'Adresse email',
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(100.r),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(100.r),
+                        borderSide: const BorderSide(color: vert),
+                      ),
+                    ),
+                  ),
+
+                  SizedBox(height: 10.h),
+
+                  TextFormField(
+                    controller: passwordController,
+                    obscureText: true,
+                    decoration: InputDecoration(
+                      prefixIcon: const Icon(Icons.lock),
+                      labelText: 'Mot de passe',
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(100.r),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(100.r),
+                        borderSide: const BorderSide(color: vert),
+                      ),
+                    ),
+                  ),
                   // fin de l'espacement entre les champs du formulaire d'inscription
                   // espacement entre les champs du formulaire d'inscription
                   SizedBox(height: 10.h),
                   // fin de l'espacement entre les champs du formulaire d'inscription
                   TextFormField(
+                    controller: antecedentsController,
                     maxLines: 3,
                     cursorColor: const Color.fromRGBO(118, 170, 70, 1.0),
                     decoration: InputDecoration(
@@ -199,12 +368,13 @@ class _InscriptionState extends State<Inscription> {
                       Column(
                         children: [
                           MySignInButton(
-                            text: 'Connexion',
-                            onTap:
-                                () => Navigator.pushReplacementNamed(
-                                  context,
-                                  '/PageStart',
-                                ),
+                            text:
+                                isLoading
+                                    ? 'Inscription...'
+                                    : 'Créer mon compte',
+                            onTap: () {
+                              if (!isLoading) creerCompte();
+                            },
                           ),
                         ],
                       ),

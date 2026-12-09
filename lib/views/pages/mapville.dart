@@ -141,6 +141,7 @@ class _CartePharmaciesState extends State<CartePharmacies> {
       // couleur background corps
       backgroundColor: Color(0xffffffff),
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         toolbarHeight: 100,
         // couleur background appbar
         backgroundColor: const Color(0xffffffff),

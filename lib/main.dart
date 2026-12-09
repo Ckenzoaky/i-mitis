@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mitis/controllers/discuter_appel.dart';
 import 'package:mitis/controllers/scaffold.dart';
 import 'package:mitis/views/database/activitespharma/liste_pharmacies.dart';
 import 'package:mitis/views/database/dataactualite/medocs_details.dart';
 import 'package:mitis/views/pages/aide_medecin.dart';
 import 'package:mitis/views/pages/mapville.dart';
-import 'package:mitis/views/pages/mon_activite.dart';
 import 'package:mitis/views/pages/start/loading_page.dart';
 import 'package:mitis/views/pages/start/page_start.dart';
 import 'package:mitis/views/database/dataactualite/actualite_sante.dart';
@@ -19,12 +17,17 @@ import 'package:mitis/views/database/datapharmacie/localisation_details.dart';
 import 'package:mitis/views/database/datapharmacie/pharma_loca.dart';
 import 'package:mitis/views/pages/consultation.dart';
 import 'package:mitis/views/pages/secondepages/localisation.dart';
-import 'package:mitis/views/pages/secondepages/searchpharmacy.dart';
-import 'package:mitis/views/pages/secondepages/searchregion.dart';
 import 'package:mitis/views/pages/secondepages/utilisateur.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'views/pages/start/inscription.dart';
 
-void main() {
+Future<void> main() /*pour mettre supabase*/ async {
+  // fonction main async pour initialiser supabase
+  WidgetsFlutterBinding.ensureInitialized();
+  await Supabase.initialize(
+    url: 'https://hjqezwpyvyacppupkdqq.supabase.co',
+    publishableKey: 'sb_publishable_Jso6CWm0pHQDfqa06vk1tQ_Ct5ka6K9',
+  );
   runApp(const MyApp());
 }
 
@@ -41,20 +44,17 @@ class MyApp extends StatelessWidget {
         return MaterialApp(
           theme: ThemeData(useMaterial3: true),
           debugShowCheckedModeBanner: false,
-          home: MyLoadingPage(),
+          home:const MyLoadingPage(),
           routes: {
             '/MyScaffoldPagState': (context) => MyScaffoldPagState(),
             '/Consultation': (context) => Consultation(),
             '/MyLocalisation': (context) => MyLocalisation(),
             '/Inscription': (context) => Inscription(),
             '/Utilisateur': (context) => Utilisateur(),
-            '/MyDiscussionPage': (context) => MyDiscussionPage(),
             '/PageStart': (context) => PageStart(),
             '/AideMedecin': (context) => AideMedecin(),
             '/CartePharmacies': (context) => CartePharmacies(),
             '/ListePharmacies': (context) => ListePharmacies(),
-            '/SearchRegion': (context) => SearchRegion(),
-            '/Pharmacy': (context) => Pharmacy(),
             '/my_consultation_profil': (context) {
               return MyConsultationProfil(
                 medecin: ModalRoute.of(context)!.settings.arguments as Medecin,

@@ -1,12 +1,8 @@
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:mitis/views/components/styles/style.dart';
-
-const maincolor = Color(0xff107838);
-const bgdcolor = Color(0xffFFFFFF);
-const columuncolor = Color.fromRGBO(255, 255, 255, 1.0);
+import 'package:image_picker/image_picker.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class Utilisateur extends StatefulWidget {
   const Utilisateur({super.key});
@@ -16,201 +12,345 @@ class Utilisateur extends StatefulWidget {
 }
 
 class _UtilisateurState extends State<Utilisateur> {
+  // mise en place des couleurs
+  // couleur utiliser comme couleur principale
+  static const Color vert = Color.fromRGBO(118, 170, 70, 1.0);
+  //couleur à l'interrieure des cartes
+  // couleur de background
+  static const bgdcolor = Color(0xffFFFFFF);
+
+  // ici c'est pour que les elements de l'inscription
+  //soit directement dans notre profil apres enregistrement
+  // ici on met deja en place les controleurs pour la suite
+  final TextEditingController nomController = TextEditingController();
+  final TextEditingController ageController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController telephoneController = TextEditingController();
+  //Charger la photo enregistrée lors des prochaines ouvertures
+  // ici en charge la photo deja enregistre sur notre supabase
+  Future<void> chargerProfil() async {
+    final supabase = Supabase.instance.client;
+    final user = supabase.auth.currentUser;
+
+    if (user == null) return;
+
+    try {
+      final profil =
+          await supabase
+              .from('profils')
+              .select('name, email, age, phone, avatar_url')
+              .eq('id', user.id)
+              .maybeSingle();
+      // mise en place pour que les informations d'inscription soient syncrhoniser
+      // a voir
+      if (!mounted) return;
+
+      if (profil != null) {
+        setState(() {
+          nomController.text = profil['name']?.toString() ?? '';
+          ageController.text = profil['age']?.toString() ?? '';
+          emailController.text = profil['email']?.toString() ?? '';
+          telephoneController.text = profil['phone']?.toString() ?? '';
+          avatarUrl = profil['avatar_url']?.toString();
+        });
+      }
+    } catch (e) {
+      debugPrint('Erreur chargement profil : $e');
+    }
+  }
+
+  // ici c'est pour changer les etats de l'application
+  //
+  @override
+  void initState() {
+    super.initState();
+    chargerProfil();
+  }
+
+  // ici c'est pour ajouter les informations d'inscription sur le profil
+  // mise a disposition du changement de structure
+  @override
+  void dispose() {
+    nomController.dispose();
+    ageController.dispose();
+    emailController.dispose();
+    telephoneController.dispose();
+    super.dispose();
+  }
+
+  // ici c'est pour telecharger la photo
+  // Ajouter la fonction de sélection et d'envoi de photo
+  final ImagePicker _picker = ImagePicker();
+
+  bool isUploading = false;
+  String? avatarUrl;
+
+  Future<void> choisirPhoto() async {
+    try {
+      final XFile? image = await _picker.pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 85,
+      );
+
+      if (image == null) return;
+
+      await envoyerPhoto(image);
+    } catch (e) {
+      debugPrint('Erreur sélection photo : $e');
+    }
+  }
+
+  Future<void> envoyerPhoto(XFile image) async {
+    final supabase = Supabase.instance.client;
+    final user = supabase.auth.currentUser;
+    // ici c'est juste pour recupere les informations dans la console voir si
+    // un utilisateur est connecter et voir si tout fonction bien
+    debugPrint('USER ID : ${user?.id}');
+    debugPrint('SESSION : ${supabase.auth.currentSession != null}');
+    debugPrint('TOKEN : ${supabase.auth.currentSession?.accessToken != null}');
+    // fin du test
+
+    if (user == null) {
+      debugPrint('Utilisateur non connecté');
+      return;
+    }
+    // ici c'est la permission pour telecharger tous les
+    //formats possible lorsqu'on ajouter une photo de profile
+    final extension = image.name.split('.').last.toLowerCase();
+
+    if (!['jpg', 'jpeg', 'png'].contains(extension)) {
+      debugPrint('Format accepté : JPG, JPEG et PNG');
+      return;
+    }
+
+    final mimeType = extension == 'png' ? 'image/png' : 'image/jpeg';
+
+    setState(() => isUploading = true);
+
+    try {
+      final Uint8List bytes = await image.readAsBytes();
+
+      final chemin = '${user.id}/profil.$extension';
+
+      await supabase.storage
+          .from('avatars')
+          .uploadBinary(
+            chemin,
+            bytes,
+            fileOptions: FileOptions(contentType: mimeType, upsert: true),
+          );
+
+      final nouvelleUrl = supabase.storage.from('avatars').getPublicUrl(chemin);
+
+      final profil =
+          await supabase
+              .from('profils')
+              .upsert({
+                'id': user.id,
+                'name': user.userMetadata?['name'],
+                'email': user.email,
+                'avatar_url': nouvelleUrl,
+              }, onConflict: 'id')
+              .select('id, avatar_url')
+              .single();
+
+      debugPrint('Profil enregistré : ${profil['avatar_url']}');
+
+      if (!mounted) return;
+
+      setState(() {
+        avatarUrl = nouvelleUrl;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Photo de profil mise à jour !')),
+      );
+    } catch (e) {
+      debugPrint('Erreur envoi photo : $e');
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Impossible de modifier la photo : $e')),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => isUploading = false);
+      }
+    }
+  }
+
   bool isObscurePassword = true;
 
+  // FIN DES FONCTION ET CLASSE
+  // DEBUT DE CODE ET CORPS DU CODE
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey.shade100,
       appBar: AppBar(
-        backgroundColor: maincolor,
+        backgroundColor: vert,
         title: Text(
-          'Profil',
-          style: GoogleFonts.nunito(
-            color: Color(0xffFFFFFF),
-            fontSize: 22.sp,
+          'Mon Profil',
+          style: Theme.of(context).textTheme.titleMedium!.copyWith(
             fontWeight: FontWeight.w600,
+            fontSize: 22.sp,
+            color: bgdcolor,
           ),
         ),
         centerTitle: true,
         leading: IconButton(
-          icon: Center(
-            child: SvgPicture.asset(
-              AppStyle.backIcon,
-              color: Color(0xffFFFFFF),
-              height: 50.h,
-            ),
-          ),
+          icon: Icon(Icons.arrow_back_ios, color: bgdcolor, size: 28.sp),
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.settings, color: Color(0xffFFFFFF), size: 20.h),
+            icon: Icon(Icons.settings, color: bgdcolor, size: 28.sp),
             onPressed: () {},
           ),
         ],
       ),
-      body: Container(
-        //padding: EdgeInsets.fromLTRB(15, 0, 15, 0),
-        child: GestureDetector(
-          onTap: () {
-            FocusScope.of(context).unfocus();
-          },
-          //Mise ne place du conteneur pour la photo de profile
-          child: ListView(
-            children: [
-              Center(
-                //conteneur photo
-                child: Container(
-                  height: 165.h,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: maincolor,
-                    borderRadius: BorderRadius.only(
-                      bottomLeft: Radius.circular(30.0.r),
-                      bottomRight: Radius.circular(30.0.r),
-                    ),
+      body: GestureDetector(
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        //Mise ne place du conteneur pour la photo de profile
+        child: ListView(
+          children: [
+            Center(
+              //conteneur photo
+              child: Container(
+                height: 120.h,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: vert,
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(50.r),
+                    bottomRight: Radius.circular(50.r),
                   ),
-                  child: Stack(
-                    children: [
-                      Center(
-                        child: Container(
-                          width: 130.w,
-                          height: 130.h,
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              width: 4.w,
-                              color: Color.fromARGB(192, 218, 250, 231),
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                spreadRadius: 2,
-                                blurRadius: 10,
-                                color: Colors.black54,
-                              ),
-                            ],
-                            //appel de la photo de profil
-                            shape: BoxShape.circle,
-                            image: DecorationImage(
-                              fit: BoxFit.cover,
-                              image: AssetImage('assets/images/chris.jpg'),
-                            ),
+                ),
+                // mise en place des modifications du conteneur de la photo
+                // stack permet de superposer les elements
+                child: Stack(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.only(bottom: 24.h),
+                      child: Center(
+                        child: GestureDetector(
+                          onTap: choisirPhoto,
+                          child: CircleAvatar(
+                            radius: 55,
+                            backgroundColor: Colors.grey.shade200,
+                            backgroundImage:
+                                avatarUrl != null
+                                    ? NetworkImage(avatarUrl!)
+                                    : null,
+                            child:
+                                isUploading
+                                    ? const CircularProgressIndicator()
+                                    : avatarUrl == null
+                                    ? const Icon(
+                                      Icons.camera_alt,
+                                      size: 35,
+                                      color: Colors.grey,
+                                    )
+                                    : null,
                           ),
                         ),
                       ),
-                      //Mise en place du modificateur de la photo
-                      Positioned(
-                        bottom: 20.h,
-                        right: 110.h,
-                        child: Container(
-                          height: 36.h,
-                          width: 36.w,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(width: 2, color: bgdcolor),
-                            color: maincolor,
-                          ),
-                          child: GestureDetector(
-                            onTap:
-                                () => Navigator.pushNamed(
-                                  context,
-                                  '/MyDiscussionPage',
-                                ),
+                    ),
+                    //Mise en place du modificateur de la photo
+                    // selection de la photo
+                    Positioned(
+                      // la taille du et le deplacement de l'icone photo
+                      bottom: 15.h,
+                      right: 115.h,
+                      // la taille du conteneur
+                      child: Container(
+                        height: 36.h,
+                        width: 35.w,
+                        // la decoration du conteneur
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: bgdcolor, width: 0),
+                          color: vert,
+                        ),
+                        // mise en place de l'icone camera
+                        // mise en place du bouton et l'icon camera
+                        child: GestureDetector(
+                          onTap: isUploading ? null : choisirPhoto,
+                          // conteneur de la photo
+                          child: Container(
+                            height: 36.h,
+                            width: 36.w,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(width: 2, color: bgdcolor),
+                              color: vert,
+                            ),
                             child: Icon(Icons.photo_camera, color: bgdcolor),
                           ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
-              SizedBox(height: 20.h),
-              //Mise en place des infomations de l'utilisateur
-              buildTextField("Votre name", "Chris CkenzoAki", false),
-              buildTextField("Email", "ckenzoaki@gmail.com", false),
-              buildTextField("Mot de passe", "123456789", true),
-              buildTextField("Localisation", "Gabon / Oyem", false),
-              buildTextField("Numero", "076 54 90 49", true),
-              SizedBox(height: 20.h),
-              //Mise en place des boutons annuler te enregistrer
-              //conteneur
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  //Bouton annuler
-                  OutlinedButton(
-                    onPressed: () {},
-                    style: OutlinedButton.styleFrom(
-                      padding: EdgeInsets.symmetric(horizontal: 30.h),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20.0.r),
-                      ),
-                    ),
-                    child: Text(
-                      'Annuler',
-                      style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 20.sp,
-                      ),
-                    ),
-                  ),
-                  //separation des deux boutons
-                  //Boudon de validation
-                  ElevatedButton(
-                    onPressed: () => Navigator.pop(context),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: maincolor,
-                      padding: EdgeInsets.symmetric(horizontal: 30.h),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20.0.r),
-                      ),
-                    ),
-                    child: Text(
-                      'Valider',
-                      style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 20.sp,
-                        color: bgdcolor,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
+            ),
+            SizedBox(height: 20.h),
+            //Mise en place des infomations de l'utilisateur
+            // les informations sont directement prit lors de l'inscription
+            //nom
+            buildTextField("Nom et prénom", nomController, false),
+            // age
+            buildTextField("Âge", ageController, false),
+            // email
+            buildTextField("Email", emailController, false),
+            // telephone
+            buildTextField("Téléphone", telephoneController, false),
+            SizedBox(height: 20.h),
+            //Mise en place des boutons annuler te enregistrer
+            //conteneur
+          ],
         ),
       ),
     );
   }
 }
 
+// ici la classe BuildTextField nous permets de transferer nos information d'inscription directement sur nos profils
 //Mise en place des infomation relative a l'utilisateur.
 Widget buildTextField(
   String labelText,
-  String placeholder,
+  TextEditingController controller,
   bool isPasswordTextField,
 ) {
+  // mise en page du conteneur et des elements du profil
   return Padding(
-    padding: const EdgeInsets.all(15),
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
     child: TextField(
-      obscureText: isPasswordTextField ? true : false,
+      autofocus: false,
+      style: TextStyle(
+        color: Colors.black,
+        fontWeight: FontWeight.w500,
+        fontSize: 18.sp,
+      ),
+      textAlign: TextAlign.center,
+      controller: controller,
+      readOnly: true,
+      obscureText: isPasswordTextField,
       decoration: InputDecoration(
-        suffixIcon:
-            isPasswordTextField
-                ? IconButton(
-                  icon: Icon(Icons.remove_red_eye, color: maincolor),
-                  onPressed: () {},
-                )
-                : null,
-        contentPadding: EdgeInsets.only(bottom: 5),
+        focusedBorder: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(50)),
+          borderSide: BorderSide(color: Colors.black),
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(50)),
+        ),
+        contentPadding: const EdgeInsets.only(bottom: 5),
         labelText: labelText,
         floatingLabelBehavior: FloatingLabelBehavior.always,
-        hintText: placeholder,
-        hintStyle: TextStyle(
-          fontSize: 18.sp,
-          fontWeight: FontWeight.w700,
-          color: Colors.black,
-        ),
+        suffixIcon: isPasswordTextField ? const Icon(Icons.lock_outline) : null,
       ),
     ),
   );

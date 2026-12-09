@@ -83,6 +83,7 @@ class _MedicamentAssuranceState extends State<MedicamentAssurance>
       backgroundColor: Color(0xffffffff),
       //barre de navigation AppBarr mise en place
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         backgroundColor: Color(0xffffffff),
         // c'est pour eviter que la fleche de retour ne s'affiche
         toolbarHeight: 140.h,

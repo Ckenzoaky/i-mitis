@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 const maincolor = Color.fromRGBO(63, 121, 88, 1.0);
 const bgdcolor = Color.fromRGBO(249, 249, 249, 1.0);
 const columuncolor = Color.fromRGBO(255, 255, 255, 1.0);
 
-//CREATION DE LA FONCTION REDIRIGER L'UTILISATEUR A LA PAGE D'INSCRIPTION (1)
 class PageStart extends StatefulWidget {
   const PageStart({super.key});
 
@@ -17,16 +17,29 @@ class _PageStartState extends State<PageStart> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(Duration(seconds: 3), () {
-      // ignore: use_build_context_synchronously
+    verifierUtilisateur();
+  }
+
+  Future<void> verifierUtilisateur() async {
+    await Future.delayed(const Duration(seconds: 3));
+
+    if (!mounted) return;
+
+    final user = Supabase.instance.client.auth.currentUser;
+
+    if (user != null) {
+      // Utilisateur déjà connecté
       Navigator.pushReplacementNamed(context, '/MyScaffoldPagState');
-    });
+    } else {
+      // Utilisateur non connecté
+      Navigator.pushReplacementNamed(context, '/Inscription');
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xffFFFFFF),
+      backgroundColor: const Color(0xffFFFFFF),
       body: Center(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,

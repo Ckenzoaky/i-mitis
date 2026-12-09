@@ -260,6 +260,7 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: AppBar(
+          automaticallyImplyLeading: false,
           toolbarHeight: 130,
           backgroundColor: Colors.white,
           centerTitle: true,

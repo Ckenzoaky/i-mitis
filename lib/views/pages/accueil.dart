@@ -3,12 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:mitis/controllers/affiche_catalog_medicament.dart';
-import 'package:mitis/controllers/localisation_page.dart';
+import 'package:mitis/controllers/ma_position.dart';
 import 'package:mitis/controllers/user_mitis.dart';
 import 'package:mitis/views/components/styles/size_config.dart';
 import 'package:mitis/views/database/dataactualite/catalog_card.dart';
 import 'package:mitis/views/database/dataactualite/demo_data.dart';
 import 'package:mitis/views/database/dataservices/services_data.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key, required});
@@ -18,6 +19,38 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  String? avatarUrl;
+
+  Future<void> chargerPhotoProfil() async {
+    final supabase = Supabase.instance.client;
+    final user = supabase.auth.currentUser;
+
+    if (user == null) return;
+
+    try {
+      final profil =
+          await supabase
+              .from('profils')
+              .select('avatar_url')
+              .eq('id', user.id)
+              .maybeSingle();
+
+      if (!mounted) return;
+
+      setState(() {
+        avatarUrl = profil?['avatar_url'] as String?;
+      });
+    } catch (e) {
+      debugPrint('Erreur chargement avatar accueil : $e');
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    chargerPhotoProfil();
+  }
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -32,7 +65,7 @@ class _HomePageState extends State<HomePage> {
       ),
       // mise en place du corps de la page d'accueil avec un ListView pour faire défiler les éléments
       body: Padding(
-        padding: EdgeInsets.only(left: 10.w, right: 10.w),
+        padding: EdgeInsets.symmetric(horizontal: 10.w),
         child: ListView(
           children: [
             // Mise en place de la colonne ou on va mettre le logo, la localisation et de l'utilisateur
@@ -41,7 +74,23 @@ class _HomePageState extends State<HomePage> {
                 // espace entre le haut de l'écran et le début du corps de la page d'accueil
                 SizedBox(height: 10.h),
                 //logo slogan et utilisateur
-                Column(children: [UserMitis()]),
+                Column(
+                  children: [
+                    Column(
+                      children: [
+                        UserMitis(
+                          avatarUrl: avatarUrl,
+                          onProfileTap: () async {
+                            await Navigator.pushNamed(context, '/Utilisateur');
+
+                            // Actualiser la photo lorsque l'utilisateur revient du profil
+                            chargerPhotoProfil();
+                          },
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
                 // Espacement
                 SizedBox(height: 15.h),
                 // Information sur l'emplacement de l'utilisateur

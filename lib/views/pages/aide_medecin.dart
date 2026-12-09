@@ -87,7 +87,6 @@ class _AideMedecinState extends State<AideMedecin>
       appBar: AppBar(
         backgroundColor: Color(0xffffffff),
         automaticallyImplyLeading: false,
-        
         // augmenter la hauter de la appbar
         toolbarHeight: 140.h,
         // mise en place des titres de la page dans la appbar
