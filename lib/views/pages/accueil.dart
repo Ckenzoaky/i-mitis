@@ -81,7 +81,7 @@ class _HomePageState extends State<HomePage> {
                         UserMitis(
                           avatarUrl: avatarUrl,
                           onProfileTap: () async {
-                            await Navigator.pushNamed(context, '/Utilisateur');
+                            await Navigator.pushNamed(context, '/ProfilUtilisateur');
 
                             // Actualiser la photo lorsque l'utilisateur revient du profil
                             chargerPhotoProfil();

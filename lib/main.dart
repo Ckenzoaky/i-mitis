@@ -5,6 +5,7 @@ import 'package:mitis/views/database/activitespharma/liste_pharmacies.dart';
 import 'package:mitis/views/database/dataactualite/medocs_details.dart';
 import 'package:mitis/views/pages/aide_medecin.dart';
 import 'package:mitis/views/pages/mapville.dart';
+import 'package:mitis/views/pages/secondepages/profil.dart';
 import 'package:mitis/views/pages/start/loading_page.dart';
 import 'package:mitis/views/pages/start/page_start.dart';
 import 'package:mitis/views/database/dataactualite/actualite_sante.dart';
@@ -51,6 +52,7 @@ class MyApp extends StatelessWidget {
             '/MyLocalisation': (context) => MyLocalisation(),
             '/Inscription': (context) => Inscription(),
             '/Utilisateur': (context) => Utilisateur(),
+            '/ProfilUtilisateur': (context) => ProfilUtilisateur(),
             '/PageStart': (context) => PageStart(),
             '/AideMedecin': (context) => AideMedecin(),
             '/CartePharmacies': (context) => CartePharmacies(),

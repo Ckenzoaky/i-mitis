@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:mitis/views/components/styles/style.dart';
 import 'package:mitis/views/database/datamedicament/list_product_page.dart';
 import 'package:mitis/views/database/datamedicament/menu_item_model.dart';
 
@@ -17,11 +18,20 @@ class CatalogCard extends StatelessWidget {
   Widget build(BuildContext context) {
     //  final theme = Theme.of(context);
     return Card(
-      //MISE EN PLACE DES CARACTERISTIQUES DE LA CARTE
       margin: EdgeInsets.zero,
-      //MISE EN PLACE DE BORDURE ROND
-      //WIGHT CLIP POUR ARRONDIR LE CONTENEUR DE LA CARTE
+      elevation: 3, // Ombre autour de la carte
+      shadowColor: AppStyle.greyText.withValues(alpha: 0.2),
+      color: AppStyle.white,
+      surfaceTintColor: Colors.transparent,
       clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12.r),
+        side: BorderSide(
+          color: AppStyle.greyText.withValues(alpha: 0.2),
+          width: 0.2,
+        ),
+      ),
+
       child: GestureDetector(
         onTap:
             () => Navigator.pushNamed(
@@ -37,139 +47,305 @@ class CatalogCard extends StatelessWidget {
                 contact: catalogItem.contact,
               ),
             ),
-        child: Container(
-          //Mise en place des bordures du conteneur.
-          decoration: BoxDecoration(
-            //MISE EN PLACE DE LA COULEUR DES BORDURES ET LEUR EPAISSEUR
-            // mise en place de la couleur des bordures selon le theme
-            border: Border.all(color: Colors.white, width: 0.5.w),
-            borderRadius: BorderRadius.circular(10.0.r),
-            //MISE EN PLACE DE LA COULEUR DU CONTENEUR DES PRODUITS
-            // mise en place de la couleur du conteneur selon le theme
-            color: colorcarte,
-          ),
-          //MISE EN PLACE DE CONTENEUR
-          padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 5.h),
-          //AFFICHER LES PRODUITS LE RATION DE L'IMAGE DANS LE CONTENEUR
-          //SELON LE RATION DE L'IMAGE ZOOM OU NON
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Ajustement de la taille du conteneur
-              AspectRatio(
-                aspectRatio: 18 / 10,
-                //MISE EN PLACE DE CONTENEUR DE L'IMAGE
-                //APPELLE DE LA CLASS IMAGE'CATALOGITEM.IMAGE'
-                //CLIPRRECT POUR ARRONDIR L'IMAGE
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(10.r),
-                  child: Image.asset(catalogItem.image, fit: BoxFit.cover),
+
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // ==========================================
+            // PREMIÈRE PARTIE : IMAGE DU MÉDICAMENT
+            // ==========================================
+            Container(
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  fit: BoxFit.cover,
+                  image: AssetImage(AppStyle.backmedoc),
                 ),
               ),
-              SizedBox(height: 5.h),
-              // Ajout du nom des pharmacie, ajoute manuel des elements a travers les classe creer dans menu_item_model; en attendant les information des apis
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10.w),
-                child: Text(
-                  catalogItem.pharmacie,
-                  style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 20.sp,
+              padding: EdgeInsets.all(5.w),
+
+              child: AspectRatio(
+                aspectRatio: 18 / 9,
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 25),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(10.r),
+                          child: Image.asset(
+                            catalogItem.image,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    // Bouton favori
+                    Positioned(
+                      top: 4.h,
+                      right: 10.w,
+                      child: Container(
+                        height: 28.h,
+                        width: 34.w,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.9),
+                          borderRadius: BorderRadius.circular(15.r),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppStyle.greyText.withValues(alpha: 0.17),
+                              blurRadius: 5,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: IconButton(
+                          padding: EdgeInsets.zero,
+                          onPressed: () {
+                            // Action favoris
+                          },
+                          icon: Icon(
+                            Icons.favorite_border_rounded,
+                            color: AppStyle.textesImportantIcones,
+                            size: 24.sp,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            // ==========================================
+            // DEUXIÈME PARTIE : INFORMATIONS PHARMACIE
+            // FOND BLANC
+            // ==========================================
+            Container(
+              width: double.infinity,
+              color: AppStyle.white,
+              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 5.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Nom de la pharmacie
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 5),
+                    child: Text(
+                      catalogItem.pharmacie,
+                      style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 20.sp,
+                        color: AppStyle.blackText,
+                      ),
+                    ),
                   ),
-                ),
+
+                  SizedBox(height: 10.h),
+
+                  // Localisation
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 5),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.location_on,
+                          color: AppStyle.degradeIconesAccents,
+                          size: 24.sp,
+                        ),
+                        SizedBox(width: 8.w),
+                        Expanded(
+                          child: Text(
+                            catalogItem.localisation,
+                            style: Theme.of(
+                              context,
+                            ).textTheme.titleSmall!.copyWith(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 13.sp,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  SizedBox(height: 12.h),
+
+                  // Mise en place de categorie et prix dans un conteneur
+                  // Aligne des elements avec Row
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 5),
+                    child: Row(
+                      children: [
+                        // CONTENEUR CATEGORIES
+                        Flexible(
+                          flex: 2,
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 10.w,
+                              vertical: 8.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppStyle.fondDouxZoneSecondaire.withValues(
+                                alpha: 0.4,
+                              ),
+                              borderRadius: BorderRadius.circular(20.r),
+                            ),
+                            // Mise en place de l'icone assurance
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.apartment,
+                                  color: AppStyle.degradeIconesAccents
+                                      .withValues(alpha: 0.7),
+                                  size: 24.sp,
+                                ),
+                                SizedBox(width: 10.w),
+                                Expanded(
+                                  child: Text(
+                                    catalogItem.categorie,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.titleSmall!.copyWith(
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 13.sp,
+                                      color: AppStyle.titrePrincipalElements,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        SizedBox(width: 20.w),
+
+                        // CONTENEUR PRIX
+                        Flexible(
+                          flex: 3,
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 10.w,
+                              vertical: 8.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppStyle.fondDouxZoneSecondaire.withValues(
+                                alpha: 0.4,
+                              ),
+                              borderRadius: BorderRadius.circular(20.r),
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.gpp_good,
+                                  color: AppStyle.degradeIconesAccents,
+                                  size: 24.sp,
+                                ),
+                                SizedBox(width: 5.w),
+                                Expanded(
+                                  child: Text(
+                                    catalogItem.prix,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.titleSmall!.copyWith(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 13.sp,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 5.h),
+                  // la ligne qui divise
+                  const Divider(
+                    height: 16,
+                    thickness: 1,
+                    color: AppStyle.lightGrey,
+                  ),
+                  SizedBox(height: 5.h),
+                  // Contact
+                  // mise en place du conteneur contact
+                  // on met tout dans la row pour que les elements s'allignent
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 5),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Row(
+                            children: [
+                              Container(
+                                height: 30.h,
+                                width: 32.w,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(15.r),
+                                  color: AppStyle.background.withValues(
+                                    alpha: 0.3,
+                                  ),
+                                ),
+                                child: Icon(
+                                  Icons.call_rounded,
+                                  color: AppStyle.degradeIconesAccents,
+                                  fontWeight: FontWeight.bold,
+                                  size: 26.sp,
+                                ),
+                              ),
+                              SizedBox(width: 6.w),
+                              Text(
+                                catalogItem.contact,
+                                style: Theme.of(
+                                  context,
+                                ).textTheme.titleSmall!.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 16.sp,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        // conteneur du bouton
+                        // mise en place de la des elements
+                        //du conteneur et du bouton
+                        Container(
+                          height: 36.h,
+                          width: 56.w,
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.bottomLeft,
+                              end: Alignment.centerRight,
+                              colors: [
+                                AppStyle.degradeIconesAccents.withValues(
+                                  alpha: 0.7,
+                                ),
+                                AppStyle.degradeIconesAccents.withValues(
+                                  alpha: 1,
+                                ),
+
+                                AppStyle.textesImportantIcones,
+                              ],
+                            ),
+                            borderRadius: BorderRadius.circular(17.r),
+                          ),
+                          child: Icon(
+                            Icons.call_rounded,
+                            color: AppStyle.white,
+                            size: 26.sp,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-              SizedBox(height: 15.h),
-              // Ajout de la localisation des pharmacie, ajoute manuel des elements a travers les classe creer dans menu_item_model; en attendant les information des apis
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10.w),
-                child: Row(
-                  children: [
-                    // texte de localisation
-                    Text(
-                      catalogItem.localisation,
-                      style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 15.sp,
-                      ),
-                    ),
-                    Spacer(),
-                    // icon de lecalisation
-                    Icon(Icons.location_on, color: vert, size: 20.sp),
-                  ],
-                ),
-              ),
-              SizedBox(height: 5.h),
-              // Ajout de l'assurance des pharmacie, ajoute manuel des elements a travers les classe creer dans menu_item_model; en attendant les information des apis
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10.w),
-                child: Row(
-                  children: [
-                    // texte de l'assurance
-                    Text(
-                      catalogItem.categorie,
-                      style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 15.sp,
-                      ),
-                    ),
-                    Spacer(),
-                    // icon de localisation
-                    Icon(
-                      Icons.assignment_turned_in_rounded,
-                      color: vert,
-                      size: 20.sp,
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 5.h),
-              // Ajout du prix des pharmacie, ajoute manuel des elements a travers les classe creer dans menu_item_model; en attendant les information des apis
-              // Prix
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10.w),
-                child: Row(
-                  children: [
-                    // texte du prix
-                    Text(
-                      catalogItem.prix,
-                      style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 15.sp,
-                      ),
-                    ),
-                    Spacer(),
-                    // icon de prix
-                    Icon(
-                      Icons.assignment_turned_in_rounded,
-                      color: vert,
-                      size: 20.sp,
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 10.h),
-              // Ajout du conatct, ajoute manuel des elements a travers les classe creer dans menu_item_model; en attendant les information des apis
-              // Contact
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10.w),
-                child: Row(
-                  children: [
-                    // contact des pharmacies
-                    Text(
-                      catalogItem.contact,
-                      style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16.sp,
-                      ),
-                    ),
-                    Spacer(),
-                    // icon de du telephone
-                    Icon(Icons.call, color: vert, size: 20.sp),
-                  ],
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

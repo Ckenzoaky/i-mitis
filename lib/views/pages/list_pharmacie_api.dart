@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:mitis/views/components/styles/style.dart';
 import 'package:mitis/views/database/activitespharma/pharmacie_service.dart';
 
 class ListeTestPharmacie extends StatefulWidget {
@@ -256,45 +258,65 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      // mise en place du conteneur et du background de la page
+      width: double.infinity,
+      height: double.infinity,
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage(AppStyle.bgdMitis2),
+          fit: BoxFit.cover,
+        ),
+      ),
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.transparent,
+        //barre de navigation AppBarr mise en place
         appBar: AppBar(
           automaticallyImplyLeading: false,
-          toolbarHeight: 130,
-          backgroundColor: Colors.white,
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          // Configuration de la barre de statut Android
+          // ici c'est pour afficher la barre du systeme android
+          systemOverlayStyle: const SystemUiOverlayStyle(
+            statusBarColor: Colors.transparent,
+            statusBarIconBrightness: Brightness.dark,
+            statusBarBrightness: Brightness.light,
+          ),
+          toolbarHeight: 135,
           centerTitle: true,
-          title: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'Pharmacie rapide',
-                style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                  fontSize: 20.sp,
-                  color: vert,
-                  fontWeight: FontWeight.w600,
+          title: Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Pharmacies proche',
+                  style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                    fontSize: 24.sp,
+                    color: AppStyle.titrePrincipalElements,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-              ),
-              SizedBox(height: 2.h),
-              Text(
-                'Trouve une pharmacie proche',
-                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                  fontSize: 18.sp,
-                  color: Colors.grey.shade500,
-                  fontWeight: FontWeight.w500,
+                SizedBox(height: 1.h),
+                Text(
+                  'Pharmacie à porter',
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    fontSize: 15.sp,
+                    color: AppStyle.greyText,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           actions: [
             Padding(
-              padding: const EdgeInsets.only(bottom: 15),
+              padding: const EdgeInsets.only(bottom: 7),
               child: IconButton(
                 onPressed: _actualiser,
-                icon: const Icon(Icons.refresh),
+                icon: const Icon(Icons.refresh_rounded),
                 iconSize: 28,
                 tooltip: 'Actualiser',
-                color: vert,
+                color:AppStyle.textesImportantIcones,
               ),
             ),
           ],
@@ -314,7 +336,7 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
                     Colors.transparent, // la couleur en bas du texte
                 // la couleur du texte dans le bouton
                 labelColor: Colors.white,
-                unselectedLabelColor: vert,
+                unselectedLabelColor: AppStyle.greyText.withValues(alpha: 0.8),
                 // le style du texte
                 labelStyle: TextStyle(
                   fontSize: 13.sp,
@@ -329,7 +351,7 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
                 // la couleur de font du bouton selectionner
                 indicatorSize: TabBarIndicatorSize.tab,
                 indicator: BoxDecoration(
-                  color: vert,
+                  color: AppStyle.textesImportantIcones,
                   borderRadius: BorderRadius.circular(30.r),
                 ),
                 // la taille du bouton
