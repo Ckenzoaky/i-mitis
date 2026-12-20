@@ -1,11 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:mitis/controllers/affiche_catalog_medicament.dart';
 import 'package:mitis/controllers/ma_position.dart';
 import 'package:mitis/controllers/user_mitis.dart';
 import 'package:mitis/views/components/styles/size_config.dart';
+import 'package:mitis/views/components/styles/style.dart';
 import 'package:mitis/views/database/dataactualite/catalog_card.dart';
 import 'package:mitis/views/database/dataactualite/demo_data.dart';
 import 'package:mitis/views/database/dataservices/services_data.dart';
@@ -55,18 +57,34 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     // mise place du corps de la page d'accueil avec un ListView
-    return Scaffold(
-      // Couleur de fond de la page d'accueil
-      backgroundColor: Color((0xffffffff)),
-      // mise en place de l'appbar pour faire un espace entre le haut de l'écran et le début du corps de la page d'accueil
-      appBar: PreferredSize(
-        preferredSize: Size.fromHeight(0.h),
-        child: AppBar(backgroundColor: Color(0xffffffff)),
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10.w),
+      width: double.infinity,
+      height: double.infinity,
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage(AppStyle.bgdMitis2),
+          fit: BoxFit.cover,
+        ),
       ),
-      // mise en place du corps de la page d'accueil avec un ListView pour faire défiler les éléments
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 10.w),
-        child: ListView(
+      child: Scaffold(
+        // Couleur de fond de la page d'accueil
+        backgroundColor: Colors.transparent,
+        // mise en place de l'appbar pour faire un espace entre le haut de l'écran et le début du corps de la page d'accueil
+        appBar: PreferredSize(
+          preferredSize: Size.fromHeight(0.h),
+          child: AppBar(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            systemOverlayStyle: const SystemUiOverlayStyle(
+              statusBarColor: Colors.transparent,
+              statusBarIconBrightness: Brightness.dark,
+              statusBarBrightness: Brightness.light,
+            ),
+          ),
+        ),
+        // mise en place du corps de la page d'accueil avec un ListView pour faire défiler les éléments
+        body: ListView(
           children: [
             // Mise en place de la colonne ou on va mettre le logo, la localisation et de l'utilisateur
             Column(
@@ -81,7 +99,10 @@ class _HomePageState extends State<HomePage> {
                         UserMitis(
                           avatarUrl: avatarUrl,
                           onProfileTap: () async {
-                            await Navigator.pushNamed(context, '/ProfilUtilisateur');
+                            await Navigator.pushNamed(
+                              context,
+                              '/ProfilUtilisateur',
+                            );
 
                             // Actualiser la photo lorsque l'utilisateur revient du profil
                             chargerPhotoProfil();
@@ -92,12 +113,11 @@ class _HomePageState extends State<HomePage> {
                   ],
                 ),
                 // Espacement
-                SizedBox(height: 15.h),
+                SizedBox(height: 10.h),
                 // Information sur l'emplacement de l'utilisateur
                 UserInfo(),
               ],
             ),
-            //SizedBox(height: SizeConfig.blockSizeVertical! * 4),
             // le widget recherche
             //appel de la classe recherche ici
             //mise en place de la barre de recherche et les details
@@ -117,14 +137,12 @@ class _HomePageState extends State<HomePage> {
             //TEXTE ACTUALITE
             Row(
               children: [
-                Container(
-                  padding: EdgeInsets.only(left: 15),
-                  child: Text(
-                    "Medicaments populaires",
-                    style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 16.sp,
-                    ),
+                Icon(Icons.horizontal_rule_rounded, size: 24.sp, fontWeight: FontWeight.w900),
+                Text(
+                  "Medicaments populaires",
+                  style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16.sp,
                   ),
                 ),
                 SizedBox(width: 30.w),
@@ -164,24 +182,21 @@ class _HomePageState extends State<HomePage> {
             // mise en place des medicaments les plus populaires avec un GridView.builder pour afficher les medicaments les plus populaires dans une grille
             // mise en place de la grille avec un GridView.builder pour afficher les medicaments les plus populaires dans une grille avec deux colonnes et un espacement de 10 entre les colonnes
             //SizedBox(height: SizeConfig.blockSizeVertical! * 0),
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 10.w),
-              child: GridView.builder(
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 15.w,
-                  mainAxisSpacing: 15.h,
-                  childAspectRatio: 0.5.w,
-                ),
-                // APPELLE DE LA CLASS CATALOGCARD POUR AFFICHER LES ELEMENTS DANS LA GRILLE
-                // POUR MODIFIER LES ELEMENTS DANS LA GRILLE, ON VA CHANGER LES PARAMETRES DANS DEMO_DATA, CATALOG_CARD ET MENU_ITEM
-                itemCount: demoData1.length,
-                itemBuilder:
-                    (context, index) =>
-                        CatalogSante(catalogItem: demoData1[index]),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 15.w,
+                mainAxisSpacing: 15.h,
+                childAspectRatio: 0.5.w,
               ),
+              // APPELLE DE LA CLASS CATALOGCARD POUR AFFICHER LES ELEMENTS DANS LA GRILLE
+              // POUR MODIFIER LES ELEMENTS DANS LA GRILLE, ON VA CHANGER LES PARAMETRES DANS DEMO_DATA, CATALOG_CARD ET MENU_ITEM
+              itemCount: demoData1.length,
+              itemBuilder:
+                  (context, index) =>
+                      CatalogSante(catalogItem: demoData1[index]),
             ),
           ],
         ),

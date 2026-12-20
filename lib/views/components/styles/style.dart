@@ -9,7 +9,7 @@ class AppStyle {
   static const String image1 = "assets/icons/notification-12-svgrepo-com.svg";
   static const String image2 = "assets/images/doctor_accueil.png";
   static const String image3 = "assets/images/doctor_accueil.png";
-  static const String image4 = "assets/images/doctor_accueil.png";
+  static const String image4 = "assets/images/imagemitis.png";
   static const String image5 = "assets/images/chario-removebg-preview.png";
 
   /// App Icons
@@ -26,10 +26,12 @@ class AppStyle {
   static const String locationIcon = "assets/icons/logomitis.png";
   // background genere par ia
   static const String backmedoc = "assets/images/backmedoc.png";
-  static const String bdgcartemedoc= "assets/images/backgroundmedicament.png";
+  static const String bdgcartemedoc = "assets/images/backgroundmedicament.png";
   static const String bgdProfil = "assets/images/backgroundprofilmitis.png";
   static const String bgdMitis = "assets/images/background mitis.png";
   static const String bgdMitis2 = "assets/images/backgroundmitis .png";
+  static const String fdcarteaceuill =
+      "assets/images/Fond abstrait aux courbes vert menthe.png";
 
   // App Colors.
   static const boutonElementsActifs = Color(0xFF769E3D);

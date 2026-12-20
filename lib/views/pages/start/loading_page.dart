@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:mitis/auth/auth_gate.dart';
+import 'package:mitis/views/components/styles/style.dart';
 
 class MyLoadingPage extends StatefulWidget {
   const MyLoadingPage({super.key});
@@ -33,12 +34,22 @@ class _MyLoadingPageState extends State<MyLoadingPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(10),
-          child: Image.asset("assets/images/logo-degrade-v.f.png"),
+    return Container(
+      width: double.infinity,
+      height: double.infinity,
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage(AppStyle.fdcarteaceuill),
+          fit: BoxFit.cover,
+        ),
+      ),
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Image.asset("assets/images/logo-degrade-v.f.png"),
+          ),
         ),
       ),
     );
