@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:mitis/views/components/styles/style.dart';
 import 'package:mitis/views/database/datamedecins/list_medecin.dart';
 import 'package:mitis/views/database/datamedecins/menu_item_model.dart';
 
@@ -20,6 +21,23 @@ class CatalogHome extends StatelessWidget {
   static const Color colorcarte = Color.fromARGB(137, 229, 242, 222);
   @override
   Widget build(BuildContext context) {
+    // mise en place du changement des couleurs en fonction
+    // de l'etat de service du medecin
+    final String statut = catalogItem.statut.toLowerCase();
+
+    final bool estEnConge =
+        statut.contains('congé') || statut.contains('conge');
+
+    final bool estEnService =
+        statut.contains('service') || statut.contains('fonction');
+
+    final Color couleurStatut =
+        estEnConge
+            ? Colors.red
+            : estEnService
+            ? AppStyle.textesImportantIcones
+            : AppStyle.greyText;
+    // debut du corps du code
     //final theme = Theme.of(context);
     return Card(
       //Mise en place des caracteristiques de la carte d'affichage
@@ -109,7 +127,7 @@ class CatalogHome extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodySmall!.copyWith(
                   fontWeight: FontWeight.w500,
                   fontSize: 12.sp,
-                  color: Colors.grey.shade600,
+                  color: couleurStatut,
                 ),
               ),
             ],

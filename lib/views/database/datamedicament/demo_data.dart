@@ -9,7 +9,7 @@ final List<MenuItemModelsss> demoData = [
     localisation: 'Angondje : Cecado du carrefour GIGI',
     prix: '500 F assurance',
     image: 'assets/images/doliprane100-removebg-preview.png',
-    categorie: 'Gnamgs',
+    categorie: 'Cnamgs',
     contact: '+241 001 67 54 87',
   ),
   MenuItemModelsss(

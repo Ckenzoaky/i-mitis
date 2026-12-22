@@ -227,7 +227,7 @@ class _ProfilUtilisateurState extends State<ProfilUtilisateur> {
               height: 28.h,
               width: 34.w,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(13.r),
+                borderRadius: BorderRadius.circular(15.r),
                 boxShadow: [
                   BoxShadow(
                     color: AppStyle.greyText.withValues(alpha: 0.15),

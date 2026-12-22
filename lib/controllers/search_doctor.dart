@@ -1,9 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:mitis/views/components/styles/size_config.dart';
-import 'package:mitis/views/components/styles/style.dart';
 import 'package:mitis/views/database/datamedicament/catalog_card.dart';
 
 class SearchDoctor extends StatelessWidget {

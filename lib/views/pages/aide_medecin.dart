@@ -23,12 +23,6 @@ class _AideMedecinState extends State<AideMedecin>
   String searchText = "";
   // mise en place du widget TextEditingController pour activer la recherche et controler la barre de recherche
   final TextEditingController _searchController = TextEditingController();
-  // mise en place des couleurs
-  // couleur utiliser comme couleur principale
-  static const Color vert = Color.fromRGBO(118, 170, 70, 1.0);
-  //couleur à l'interrieure des cartes
-  static const Color colorcarte = Color.fromARGB(137, 229, 242, 222);
-
   // Liste des specialisation des medecins
   // mise en place de la liste des specialisations des medecins selon la categorie pour le filtre
   final List<String> categories = [
@@ -251,13 +245,17 @@ class _AideMedecinState extends State<AideMedecin>
                     ),
                   ),
                 )
+                // mise en place du conteneur
+                // la taille et autre
                 : Padding(
-                  padding: EdgeInsets.only(top: 2.h, bottom: 5.h),
+                  padding: EdgeInsets.only(top: 10.h, bottom: 5.h),
                   child: GridView(
                     //MISE EN PLACE DE LA GRILLE ET DES ELEMENTS
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 5.h,
+                    padding: EdgeInsets.only(
+                      left: 10.w,
+                      right: 10.w,
+                      top: 5.h,
+                      bottom: 80.h,
                     ),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
@@ -265,6 +263,7 @@ class _AideMedecinState extends State<AideMedecin>
                       mainAxisSpacing: 15.h,
                       childAspectRatio: 0.58,
                     ),
+
                     // APPELLE DE LA CLASS CATALOGCARD POUR AFFICHER LES ELEMENTS DANS LA GRILLE
                     // POUR MODIFIER LES ELEMENTS DANS LA GRILLE, ON VA CHANGER LES PARAMETRES DANS DEMO_DATA 2, CATALOG_HOME ET MENU_ITEM
                     children:

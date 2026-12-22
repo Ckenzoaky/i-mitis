@@ -30,9 +30,7 @@ class __MyScaffoldPagStateState extends State<MyScaffoldPagState> {
     return Scaffold(
   extendBody: true, // IMPORTANT
   backgroundColor: Colors.transparent,
-
   body: _pages[index],
-
   bottomNavigationBar: Container(
     decoration: BoxDecoration(
       color: AppStyle.white,

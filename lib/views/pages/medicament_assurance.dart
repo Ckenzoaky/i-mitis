@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:mitis/views/components/styles/style.dart';
 import 'package:mitis/views/database/datamedicament/catalog_card.dart';
 import 'package:mitis/views/database/datamedicament/demo_data.dart';
@@ -32,7 +31,7 @@ class _MedicamentAssuranceState extends State<MedicamentAssurance>
     "Ascoma",
     "Suno assurance",
     "Inamie",
-    "Sans ",
+    "Sans",
   ];
   // mise en place de la fonction void initState pour mettre a jour la page des nouveaux changement.
   @override
@@ -235,12 +234,14 @@ class _MedicamentAssuranceState extends State<MedicamentAssurance>
             filteredItems.isEmpty
                 ? const Center(child: Text("Aucun produit trouvé"))
                 : Padding(
-                  padding: EdgeInsets.only(top: 12.h, bottom: 5.h),
+                  padding: EdgeInsets.only(top: 10.h, bottom: 5.h),
                   child: GridView(
                     //MISE EN PLACE DE LA GRILLE ET DES ELEMENTS
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 5.h,
+                    padding: EdgeInsets.only(
+                      left: 10.w,
+                      right: 10.w,
+                      top: 5.h,
+                      bottom: 80.h,
                     ),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 1,

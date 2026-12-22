@@ -1,8 +1,6 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:mitis/controllers/affiche_catalog_medicament.dart';
 import 'package:mitis/controllers/ma_position.dart';
 import 'package:mitis/controllers/user_mitis.dart';
@@ -10,7 +8,6 @@ import 'package:mitis/views/components/styles/size_config.dart';
 import 'package:mitis/views/components/styles/style.dart';
 import 'package:mitis/views/database/dataactualite/catalog_card.dart';
 import 'package:mitis/views/database/dataactualite/demo_data.dart';
-import 'package:mitis/views/database/dataservices/services_data.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class HomePage extends StatefulWidget {
@@ -137,12 +134,32 @@ class _HomePageState extends State<HomePage> {
             //TEXTE ACTUALITE
             Row(
               children: [
-                Icon(Icons.horizontal_rule_rounded, size: 24.sp, fontWeight: FontWeight.w900),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 5.w),
+                  child: Container(
+                    height: 8.h,
+                    width: 20.w,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                        colors: [
+                          AppStyle.textesImportantIcones,
+                          AppStyle.degradeIconesAccents,
+                          AppStyle.fondDesIconesCartes,
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(50.r),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 5),
                 Text(
                   "Medicaments populaires",
                   style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14.sp,
+                    color: AppStyle.blackText,
                   ),
                 ),
                 SizedBox(width: 30.w),
@@ -159,16 +176,17 @@ class _HomePageState extends State<HomePage> {
                           context,
                         ).textTheme.titleMedium!.copyWith(
                           fontSize: 14.sp,
-                          fontWeight: FontWeight.w800,
-                          color: const Color.fromRGBO(118, 170, 70, 1.0),
+                          fontWeight: FontWeight.w700,
+                          color: AppStyle.textesImportantIcones,
                         ),
                       ),
                       // espace entre le texte "Voir tout" et l'icône de flèche
                       SizedBox(width: 5.w),
                       Icon(
                         Icons.arrow_forward_ios,
-                        size: 14.sp,
-                        color: const Color.fromRGBO(118, 170, 70, 1.0),
+                        size: 16.sp,
+                        fontWeight: FontWeight.w900,
+                        color: AppStyle.textesImportantIcones,
                       ),
                     ],
                   ),
@@ -183,13 +201,14 @@ class _HomePageState extends State<HomePage> {
             // mise en place de la grille avec un GridView.builder pour afficher les medicaments les plus populaires dans une grille avec deux colonnes et un espacement de 10 entre les colonnes
             //SizedBox(height: SizeConfig.blockSizeVertical! * 0),
             GridView.builder(
+              padding: EdgeInsets.symmetric(horizontal: 5.w),
               shrinkWrap: true,
               physics: NeverScrollableScrollPhysics(),
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                crossAxisSpacing: 15.w,
-                mainAxisSpacing: 15.h,
-                childAspectRatio: 0.5.w,
+                crossAxisCount: 3,
+                crossAxisSpacing: 8.w,
+                mainAxisSpacing: 10.h,
+                childAspectRatio: 0.68.w,
               ),
               // APPELLE DE LA CLASS CATALOGCARD POUR AFFICHER LES ELEMENTS DANS LA GRILLE
               // POUR MODIFIER LES ELEMENTS DANS LA GRILLE, ON VA CHANGER LES PARAMETRES DANS DEMO_DATA, CATALOG_CARD ET MENU_ITEM
@@ -198,6 +217,7 @@ class _HomePageState extends State<HomePage> {
                   (context, index) =>
                       CatalogSante(catalogItem: demoData1[index]),
             ),
+            SizedBox(height: 10.h),
           ],
         ),
       ),
@@ -205,6 +225,7 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
+/*
 // CREATION DE LA CLASSE SERVICES. DEBUT DU CODE
 class Services extends StatelessWidget {
   const Services({super.key});
@@ -288,3 +309,4 @@ class Services extends StatelessWidget {
     );
   }
 }
+*/
