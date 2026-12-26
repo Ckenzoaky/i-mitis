@@ -114,7 +114,7 @@ class _ListePharmaciesState extends State<ListePharmacies> {
                           SizedBox(height: 3.h),
                           Text(
                             pharmacie['horaires'],
-                            style: const TextStyle(color: Colors.white70),
+                            style: const TextStyle(color: Colors.red),
                           ),
                           SizedBox(height: 3.h),
                           Text(

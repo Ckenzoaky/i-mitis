@@ -262,7 +262,7 @@ class _AfficheCatalogueState extends State<AfficheCatalogue> {
   void _startAutoScroll() {
     _autoScrollTimer?.cancel();
 
-    _autoScrollTimer = Timer.periodic(const Duration(seconds: 10), (timer) {
+    _autoScrollTimer = Timer.periodic(const Duration(seconds: 5), (timer) {
       if (!_pageController.hasClients) return;
 
       final nextPage = (_currentPage + 1) % _images.length;
@@ -270,7 +270,7 @@ class _AfficheCatalogueState extends State<AfficheCatalogue> {
       _pageController.animateToPage(
         nextPage,
         duration: const Duration(milliseconds: 650),
-        curve: Curves.easeInOut,
+        curve: Curves.fastOutSlowIn,
       );
     });
   }

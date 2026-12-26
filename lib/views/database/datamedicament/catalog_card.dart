@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mitis/views/components/styles/style.dart';
 import 'package:mitis/views/database/datamedicament/list_product_page.dart';
 import 'package:mitis/views/database/datamedicament/menu_item_model.dart';
+import 'package:mitis/views/pages/mapville.dart';
 
 class CatalogCard extends StatelessWidget {
   const CatalogCard({super.key, required this.catalogItem});
@@ -32,22 +33,14 @@ class CatalogCard extends StatelessWidget {
         ),
       ),
 
-      child: GestureDetector(
-        onTap:
-            () => Navigator.pushNamed(
-              context,
-              '/my_produit_profil',
-              arguments: ProductMedicament(
-                medicament: catalogItem.medicament,
-                image: catalogItem.image,
-                pharmacie: catalogItem.pharmacie,
-                localisation: catalogItem.localisation,
-                prix: catalogItem.prix,
-                categorie: catalogItem.categorie,
-                contact: catalogItem.contact,
-              ),
-            ),
-
+      child: InkWell(
+        onTap: () {
+          Navigator.pushNamed(
+            context,
+            '/CartePharmacies',
+            arguments: {'nomPharmacie': catalogItem.pharmacie},
+          );
+        },
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

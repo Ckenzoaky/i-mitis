@@ -23,9 +23,9 @@ class CatalogSante extends StatelessWidget {
         borderRadius: BorderRadius.circular(15.r),
         boxShadow: [
           BoxShadow(
-            color: AppStyle.greyText.withValues(alpha: 0.2),
+            color: AppStyle.greyText.withValues(alpha: 0.1),
             blurRadius: 3,
-            offset: Offset(0, 4),
+            offset: Offset(0, 1),
           ),
         ],
       ),

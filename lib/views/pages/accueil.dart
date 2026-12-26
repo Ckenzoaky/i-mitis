@@ -112,7 +112,10 @@ class _HomePageState extends State<HomePage> {
                 // Espacement
                 SizedBox(height: 10.h),
                 // Information sur l'emplacement de l'utilisateur
-                UserInfo(),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 5.w),
+                  child: UserInfo(),
+                ),
               ],
             ),
             // le widget recherche
@@ -125,17 +128,20 @@ class _HomePageState extends State<HomePage> {
             SizedBox(height: 10.h),
             //Le meilleur services medical
             //Mise en place de la classe AfficheCatalogue pour afficher les medicaments populaires
-            Column(
-              children: [
-                Column(children: [AfficheCatalogue()]),
-              ],
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 5.w),
+              child: Column(
+                children: [
+                  Column(children: [AfficheCatalogue()]),
+                ],
+              ),
             ),
             SizedBox(height: 10.h),
             //TEXTE ACTUALITE
             Row(
               children: [
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 5.w),
+                  padding: EdgeInsets.symmetric(horizontal: 7.w),
                   child: Container(
                     height: 8.h,
                     width: 20.w,

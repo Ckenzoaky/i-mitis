@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:mitis/controllers/pharmacie/pharmacie_card.dart';
+import 'package:mitis/controllers/pharmacie/pharmacie_skeleton.dart.dart';
+import 'package:mitis/controllers/pharmacie/pharmacie_tabbar.dart';
 import 'package:mitis/views/components/styles/style.dart';
 import 'package:mitis/views/database/activitespharma/pharmacie_service.dart';
 
@@ -20,12 +23,6 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
   late TabController tabController;
 
   Position? maPosition;
-
-  // mise en place des couleurs
-  // couleur utiliser comme couleur principale
-  static const Color vert = Color.fromRGBO(118, 170, 70, 1.0);
-  //couleur à l'interrieure des cartes
-  static const Color colorcarte = Color.fromARGB(137, 229, 242, 222);
 
   @override
   void initState() {
@@ -160,99 +157,6 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
     return resultat;
   }
 
-  // Carte de chaque pharmacie
-  Widget pharmacieCard(Map<String, dynamic> pharmacie) {
-    final distance = distancePharmacie(pharmacie);
-    estOuverte(pharmacie);
-
-    return Card(
-      color: colorcarte,
-      margin: EdgeInsets.symmetric(horizontal: 15.w, vertical: 8.h),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15.r)),
-      child: Padding(
-        padding: EdgeInsets.all(15.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(Icons.local_pharmacy, color: vert, size: 26.sp),
-                SizedBox(width: 10.w),
-                Expanded(
-                  child: Text(
-                    pharmacie['nom']?.toString() ?? 'Pharmacie sans nom',
-                    style: TextStyle(
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16.sp,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            // espacement entre les elements
-            const SizedBox(height: 20),
-            // liste des infomartions des pharmacies affichées
-            info(Icons.location_on, pharmacie['adresse']),
-
-            info(Icons.location_city, pharmacie['ville']),
-
-            info(Icons.access_time, pharmacie['horaires']),
-
-            info(Icons.phone, pharmacie['telephone']),
-
-            info(Icons.nights_stay_sharp, pharmacie['de_garde']),
-
-            // affichage des kilometre
-            if (distance != double.infinity)
-              info(Icons.near_me, '${distance.toStringAsFixed(1)} km de vous'),
-          ],
-        ),
-      ),
-    );
-  }
-
-  // affichage des icons data et les elements de la liste
-  Widget info(IconData icon, dynamic valeur) {
-    if (valeur == null ||
-        valeur.toString().isEmpty ||
-        valeur == 'Non disponible') {
-      return const SizedBox.shrink();
-    }
-    // mise en place des elements à l'interieure du conteneur
-    // couleur texte et tailles des elements à l'interieure du conteneur
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 4.h),
-      child: Row(
-        children: [
-          Icon(icon, color: vert, size: 22.sp),
-          SizedBox(width: 10.w),
-          Expanded(
-            child: Text(
-              valeur.toString(),
-              style: TextStyle(
-                color: Colors.black,
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // mise de la taille des boutons du tabar
-  Widget _buildTab(IconData icon, String titre) {
-    return Tab(
-      height: 45.h,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [Icon(icon, size: 18.sp), SizedBox(width: 6.w), Text(titre)],
-      ),
-    );
-  }
-
   // debut du corps de la page
   // titre de la page et mise en page couleur taille ...
   @override
@@ -263,7 +167,7 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
       height: double.infinity,
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: AssetImage(AppStyle.bgdMitis2),
+          image: AssetImage(AppStyle.bgdProfil),
           fit: BoxFit.cover,
         ),
       ),
@@ -281,7 +185,7 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
             statusBarIconBrightness: Brightness.dark,
             statusBarBrightness: Brightness.light,
           ),
-          toolbarHeight: 135,
+          toolbarHeight: 120,
           centerTitle: true,
           title: Padding(
             padding: const EdgeInsets.only(top: 10),
@@ -309,67 +213,36 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
             ),
           ),
           actions: [
-            Padding(
-              padding: const EdgeInsets.only(bottom: 7),
-              child: IconButton(
-                onPressed: _actualiser,
-                icon: const Icon(Icons.refresh_rounded),
-                iconSize: 28,
-                tooltip: 'Actualiser',
-                color:AppStyle.textesImportantIcones,
+            IconButton(
+              onPressed: _actualiser,
+              icon: Container(
+                height: 28.h,
+                width: 34.w,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(15.r),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppStyle.greyText.withValues(alpha: 0.15),
+                      blurRadius: 6,
+                      offset: Offset(1, 1),
+                    ),
+                  ],
+                  color: AppStyle.background,
+                ),
+                child: const Icon(Icons.refresh_rounded),
               ),
+              iconSize: 28,
+              tooltip: 'Actualiser',
+              color: AppStyle.textesImportantIcones,
             ),
           ],
-          // mise en place de tab pour afficher les 3 onglets
+          // mise en place de tab pour afficher les 4 onglets
           bottom: PreferredSize(
             preferredSize: Size.fromHeight(30.h),
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
-              color: Colors.white,
-              child: TabBar(
-                controller: tabController,
-                isScrollable: true,
-                tabAlignment:
-                    TabAlignment.start, // alinement du tabbar au debut
-                dividerColor: Colors.transparent, // supression de la ligne
-                indicatorColor:
-                    Colors.transparent, // la couleur en bas du texte
-                // la couleur du texte dans le bouton
-                labelColor: Colors.white,
-                unselectedLabelColor: AppStyle.greyText.withValues(alpha: 0.8),
-                // le style du texte
-                labelStyle: TextStyle(
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w600,
-                ),
-                unselectedLabelStyle: TextStyle(
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w600,
-                ),
-                labelPadding: EdgeInsets.symmetric(horizontal: 16.w),
-                indicatorWeight: 5,
-                // la couleur de font du bouton selectionner
-                indicatorSize: TabBarIndicatorSize.tab,
-                indicator: BoxDecoration(
-                  color: AppStyle.textesImportantIcones,
-                  borderRadius: BorderRadius.circular(30.r),
-                ),
-                // la taille du bouton
-                indicatorPadding: EdgeInsets.symmetric(
-                  vertical: 5.h,
-                  horizontal: 1.w,
-                ),
-
-                // mise en place des icone et nom des onglets
-                // taille des onglets
-                tabs: [
-                  // appelle de la classe _buildtab pour afficher les elements
-                  _buildTab(Icons.list, 'Toutes'),
-                  _buildTab(Icons.near_me, 'Proches'),
-                  _buildTab(Icons.access_time, 'Ouvertes'),
-                  _buildTab(Icons.nights_stay_sharp, 'De garde'),
-                ],
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 15.w),
+              color: Colors.transparent,
+              child: PharmacieTabBar(controller: tabController),
             ),
           ),
         ),
@@ -380,18 +253,15 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
           future: pharmacies,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
-              return const Center(
-                child: CircularProgressIndicator(
-                  color: vert,
-                  backgroundColor: colorcarte,
-                ),
-              );
+              // ici on appelle la classe pour afficher le squelette des pages de chargement
+              return const PharmacieSkeleton();
             }
             // ici c'est pour afficher les erreurs pendant le chargement
             if (snapshot.hasError) {
               return Center(
                 child: Center(
                   child: Text(
+                    textAlign: TextAlign.center,
                     'Erreur : ${snapshot.error}',
                     style: TextStyle(color: Colors.red),
                   ),
@@ -410,7 +280,7 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
 
               children: List.generate(4, (index) {
                 final resultat = filtrer(liste, index);
-                // ici on demande a l'utilisateur sil veut activee sa position
+                // ici on demande a l'utilisateur s il veut activee sa position
                 if (index == 1 && maPosition == null) {
                   return Center(
                     child: ElevatedButton.icon(
@@ -437,10 +307,18 @@ class _ListeTestPharmacieState extends State<ListeTestPharmacie>
                     });
                     await pharmacies;
                   },
+                  // MISE EN PLACE DE LA CLASSE PHARMACIECARD
+                  // ici on appelle la classe pharmacie pour afficher les cartes de pharmacie
                   child: ListView.builder(
                     itemCount: resultat.length,
                     itemBuilder: (context, index) {
-                      return pharmacieCard(resultat[index]);
+                      // classe PharmacieCard
+                      return PharmacieCard(
+                        // resultat des pharmacies
+                        pharmacie: resultat[index],
+                        // distances
+                        distance: distancePharmacie(resultat[index]),
+                      );
                     },
                   ),
                 );

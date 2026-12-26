@@ -46,30 +46,75 @@ class _MedicamentAssuranceState extends State<MedicamentAssurance>
     });
   }
 
-  @override
-  void dispose() {
-    _tabController.dispose();
-    super.dispose();
-  }
+@override
+void dispose() {
+  _tabController.dispose();
+  _searchController.dispose();
+  super.dispose();
+}
 
   // mise en place du filtre des categories des produits en fonction des items
   // ici on demande au code d'afficher les produits selon la categorie
   // ici on demande au code de faire la recherche selon la description du produit
-  List<MenuItemModelsss> get filteredItems {
-    final selectedcategorie = categories[_tabController.index];
+List<MenuItemModelsss> get filteredItems {
+  final selectedCategorie = categories[_tabController.index];
+  final recherche = searchText.trim().toLowerCase();
 
-    return demoData.where((item) {
-      final matchCategorie =
-          selectedcategorie == "Tous" ||
-          item.categorie.toLowerCase() == selectedcategorie.toLowerCase();
+  return demoData.where((item) {
+    // Filtrage par assurance
+    final matchCategorie =
+        selectedCategorie == "Tous" ||
+        item.categorie.toLowerCase() == selectedCategorie.toLowerCase();
 
-      final matchSearch = item.localisation.toLowerCase().contains(
-        searchText.toLowerCase(),
-      );
+    // Recherche par médicament, pharmacie ou adresse
+    final matchSearch =
+        recherche.isEmpty ||
+        item.medicament.toLowerCase().contains(recherche) ||
+        item.pharmacie.toLowerCase().contains(recherche) ||
+        item.localisation.toLowerCase().contains(recherche);
 
-      return matchCategorie && matchSearch;
-    }).toList();
-  }
+    return matchCategorie && matchSearch;
+  }).toList();
+}
+// Suggestions de médicaments pendant la saisie
+List<String> get suggestionsMedicaments {
+  final recherche = searchText.trim().toLowerCase();
+
+  if (recherche.isEmpty) return [];
+
+  return demoData
+      .map((item) => item.medicament)
+      .toSet()
+      .where((nom) {
+        return nom.toLowerCase().contains(recherche) &&
+            nom.toLowerCase() != recherche;
+      })
+      .take(5)
+      .toList();
+}
+
+// Nombre de pharmacies qui proposent un médicament
+int nombrePharmacies(String medicament) {
+  return demoData
+      .where(
+        (item) =>
+            item.medicament.toLowerCase() ==
+            medicament.toLowerCase(),
+      )
+      .map((item) => item.pharmacie)
+      .toSet()
+      .length;
+}
+
+// Sélectionner une suggestion
+void selectionnerMedicament(String medicament) {
+  setState(() {
+    searchText = medicament;
+    _searchController.text = medicament;
+  });
+
+  FocusScope.of(context).unfocus();
+}
 
   // debut du code pour les medicament
   @override
@@ -80,7 +125,7 @@ class _MedicamentAssuranceState extends State<MedicamentAssurance>
       height: double.infinity,
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: AssetImage(AppStyle.bgdMitis2),
+          image: AssetImage(AppStyle.bgdProfil),
           fit: BoxFit.cover,
         ),
       ),
@@ -230,33 +275,133 @@ class _MedicamentAssuranceState extends State<MedicamentAssurance>
           ),
         ),
         //CORPS DE CODE AVEC LE WIDGET GRIDVIEW POUR AFFICHER LES ELEMENTS DANS UNE GRILLE
-        body:
-            filteredItems.isEmpty
-                ? const Center(child: Text("Aucun produit trouvé"))
-                : Padding(
-                  padding: EdgeInsets.only(top: 10.h, bottom: 5.h),
-                  child: GridView(
-                    //MISE EN PLACE DE LA GRILLE ET DES ELEMENTS
-                    padding: EdgeInsets.only(
-                      left: 10.w,
-                      right: 10.w,
-                      top: 5.h,
-                      bottom: 80.h,
-                    ),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 1,
-                      crossAxisSpacing: 15.w,
-                      mainAxisSpacing: 15.h,
-                      childAspectRatio: 0.87.w,
-                    ),
-                    // APPELLE DE LA CLASS CATALOGCARD POUR AFFICHER LES ELEMENTS DANS LA GRILLE
-                    // POUR MODIFIER LES ELEMENTS DANS LA GRILLE, ON VA CHANGER LES PARAMETRES DANS DEMO_DATA, CATALOG_CARD ET MENU_ITEM
-                    children:
-                        filteredItems
-                            .map((item) => CatalogCard(catalogItem: item))
-                            .toList(),
-                  ),
+body: Column(
+  children: [
+    // =====================================
+    // SUGGESTIONS AUTOMATIQUES
+    // =====================================
+    if (suggestionsMedicaments.isNotEmpty)
+      Container(
+        margin: EdgeInsets.only(
+          left: 15.w,
+          right: 15.w,
+          top: 8.h,
+        ),
+        decoration: BoxDecoration(
+          color: AppStyle.white,
+          borderRadius: BorderRadius.circular(15.r),
+          border: Border.all(
+            color: AppStyle.lightGrey.withValues(alpha: 0.3),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: AppStyle.greyText.withValues(alpha: 0.08),
+              blurRadius: 5,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Column(
+          children: suggestionsMedicaments.map((medicament) {
+            return ListTile(
+              dense: true,
+              leading: Icon(
+                Icons.medication_outlined,
+                color: AppStyle.degradeIconesAccents,
+              ),
+              title: Text(
+                medicament,
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w600,
+                  color: AppStyle.blackText,
                 ),
+              ),
+              subtitle: Text(
+                '${nombrePharmacies(medicament)} pharmacies référencées',
+                style: TextStyle(
+                  fontSize: 11.sp,
+                  color: AppStyle.greyText,
+                ),
+              ),
+              trailing: Icon(
+                Icons.north_west,
+                size: 18.sp,
+                color: AppStyle.greyText,
+              ),
+              onTap: () {
+                selectionnerMedicament(medicament);
+              },
+            );
+          }).toList(),
+        ),
+      ),
+
+    // =====================================
+    // RÉSULTATS DES MÉDICAMENTS
+    // =====================================
+    Expanded(
+      child: filteredItems.isEmpty
+          ? Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.medication_outlined,
+                    size: 45.sp,
+                    color: AppStyle.greyText.withValues(alpha: 0.5),
+                  ),
+                  SizedBox(height: 10.h),
+                  Text(
+                    "Aucun médicament trouvé",
+                    style: TextStyle(
+                      fontSize: 15.sp,
+                      fontWeight: FontWeight.w600,
+                      color: AppStyle.greyText,
+                    ),
+                  ),
+                  SizedBox(height: 5.h),
+                  Text(
+                    "Essayez un autre nom de médicament.",
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      color: AppStyle.greyText,
+                    ),
+                  ),
+                ],
+              ),
+            )
+          : Padding(
+              padding: EdgeInsets.only(
+                top: 10.h,
+                bottom: 5.h,
+              ),
+              child: GridView(
+                padding: EdgeInsets.only(
+                  left: 10.w,
+                  right: 10.w,
+                  top: 5.h,
+                  bottom: 80.h,
+                ),
+                gridDelegate:
+                    SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 1,
+                  crossAxisSpacing: 15.w,
+                  mainAxisSpacing: 15.h,
+                  childAspectRatio: 0.87.w,
+                ),
+                children: filteredItems
+                    .map(
+                      (item) => CatalogCard(
+                        catalogItem: item,
+                      ),
+                    )
+                    .toList(),
+              ),
+            ),
+    ),
+  ],
+),
       ),
     );
   }

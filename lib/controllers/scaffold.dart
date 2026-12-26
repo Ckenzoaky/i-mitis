@@ -116,7 +116,7 @@ class __MyScaffoldPagStateState extends State<MyScaffoldPagState> {
                     ),
                     child: Icon(
                       Icons.local_pharmacy,
-                      color: AppStyle.degradeIconesAccents,
+                      color: AppStyle.textesImportantIcones,
                       size: 28.sp,
                     ),
                   ),
@@ -140,7 +140,7 @@ class __MyScaffoldPagStateState extends State<MyScaffoldPagState> {
                     ),
                     child: Icon(
                       Icons.map,
-                      color: AppStyle.degradeIconesAccents,
+                      color: AppStyle.textesImportantIcones,
                       size: 28.sp,
                     ),
                   ),
@@ -164,7 +164,7 @@ class __MyScaffoldPagStateState extends State<MyScaffoldPagState> {
                     ),
                     child: Icon(
                       Icons.medical_services_rounded,
-                      color: AppStyle.degradeIconesAccents,
+                      color: AppStyle.textesImportantIcones,
                       size: 28.sp,
                     ),
                   ),
@@ -188,7 +188,7 @@ class __MyScaffoldPagStateState extends State<MyScaffoldPagState> {
                     ),
                     child: Icon(
                       Icons.health_and_safety,
-                      color: AppStyle.degradeIconesAccents,
+                      color: AppStyle.textesImportantIcones,
                       size: 28.sp,
                     ),
                   ),

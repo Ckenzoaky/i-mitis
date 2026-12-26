@@ -115,7 +115,7 @@ class _MyConsultationProfilState extends State<MyConsultationProfil> {
                   offset: Offset(1, 1),
                 ),
               ],
-              color: AppStyle.background,
+              color: AppStyle.white,
             ),
             child: Padding(
               padding: EdgeInsets.only(left: 10.w),

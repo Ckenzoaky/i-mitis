@@ -13,7 +13,7 @@ class AppStyle {
   static const String image5 = "assets/images/chario-removebg-preview.png";
 
   /// App Icons
-
+  static const String imagepharma = 'assets/images/pharmacie.png';
   static const String searchIcon =
       "assets/icons/search-right-1505-svgrepo-com.svg";
   static const String backIcon = "assets/icons/arrow-left-svgrepo-com.svg";

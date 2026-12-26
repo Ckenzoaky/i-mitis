@@ -1,31 +1,3 @@
-/*import 'dart:convert';
-import 'package:http/http.dart' as http;
-
-class PharmacieService {
-  static const String apiUrl = 'https://overpass-api.de/api/interpreter';
-  Future<List<Map<String, dynamic>>> getPharmacies() async {
-    const query =
-        '''[out:json][timeout:60];area["name"="Gabon"]["boundary"="administrative"]["admin_level"="2"]->.zone;nwr["amenity"="pharmacy"](area.zone);out center tags;''';
-    final response = await http.post(Uri.parse(apiUrl), body: {'data': query});
-    if (response.statusCode == 200) {
-      final data = jsonDecode(response.body);
-      final List elements = data['elements'];
-      return elements.map<Map<String, dynamic>>((item) {
-        final tags = item['tags'] ?? {};
-        return {
-          'nom': tags['name'] ?? 'Pharmacie sans nom',
-          'adresse': tags['addr:street'] ?? 'Adresse non disponible',
-          'telephone': tags['phone'] ?? 'non disponible',
-          'latitude': item['lat'] ?? item['center']?['lat'],
-          'longitude': item['lon'] ?? item['center']?['lon'],
-          'horaires': tags['opening_hours'] ?? 'Non renseignés',
-        };
-      }).toList();
-    } else {
-      throw Exception('Erreur de connexion à OpenStreetMap');
-    }
-  }
-}*/
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 

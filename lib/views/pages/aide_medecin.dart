@@ -241,7 +241,7 @@ class _AideMedecinState extends State<AideMedecin>
                     "Aucune correspondence,\nRessayez en ecrivant en minuscule \nMerci...",
                     style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                       fontSize: 16.sp,
-                      color: Colors.grey.shade600,
+                      color: AppStyle.greyText,
                     ),
                   ),
                 )
@@ -259,9 +259,9 @@ class _AideMedecinState extends State<AideMedecin>
                     ),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
-                      crossAxisSpacing: 15.w,
-                      mainAxisSpacing: 15.h,
-                      childAspectRatio: 0.58,
+                      crossAxisSpacing: 14.w,
+                      mainAxisSpacing: 12.h,
+                      childAspectRatio: 0.63,
                     ),
 
                     // APPELLE DE LA CLASS CATALOGCARD POUR AFFICHER LES ELEMENTS DANS LA GRILLE

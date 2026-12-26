@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:mitis/controllers/ma_position.dart';
 import 'package:mitis/controllers/scaffold.dart';
 import 'package:mitis/views/database/activitespharma/liste_pharmacies.dart';
 import 'package:mitis/views/database/dataactualite/medocs_details.dart';
@@ -43,12 +44,19 @@ class MyApp extends StatelessWidget {
       splitScreenMode: true,
       builder: (_, child) {
         return MaterialApp(
-          theme: ThemeData(useMaterial3: true),
+          theme: ThemeData(
+            useMaterial3: true,
+            splashColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            hoverColor: Colors.transparent,
+          ),
           debugShowCheckedModeBanner: false,
-          home:const MyLoadingPage(),
+          home: const MyLoadingPage(),
           routes: {
             '/MyScaffoldPagState': (context) => MyScaffoldPagState(),
             '/Consultation': (context) => Consultation(),
+            '/UserInfo': (context) => UserInfo(),
+          
             '/MyLocalisation': (context) => MyLocalisation(),
             '/Inscription': (context) => Inscription(),
             '/Utilisateur': (context) => Utilisateur(),
